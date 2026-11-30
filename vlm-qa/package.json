@@ -1,0 +1,20 @@
+{
+  "name": "@vidan-g/swag-labs-vlm-qa",
+  "version": "1.0.0",
+  "description": "TypeScript Vision-Language Model (VLM) Visual QA CLI, Playwright E2E framework, and Axe accessibility suite for Swag Labs",
+  "type": "module",
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "inspect": "tsx src/cli.ts inspect",
+    "report": "tsx src/cli.ts report",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

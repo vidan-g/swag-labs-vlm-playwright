@@ -1,3 +1,27 @@
+# Swag Labs — TypeScript Playwright & VLM Visual QA Automation Suite
+
+This repository extends the **Swag Labs React E-Commerce** web application with a **TypeScript + Playwright + Vision-Language Model (VLM) Visual QA CLI & Accessibility** test architecture ([`vlm-qa/`](./vlm-qa) and [`VLM_ROADMAP.md`](./VLM_ROADMAP.md)).
+
+### Quick Start — VLM Visual QA CLI & Tests
+
+```bash
+cd vlm-qa
+npm install
+
+# Run TypeScript VLM Visual QA unit & persona defect detection tests
+npm test
+
+# Inspect Swag Labs personas via the VLM Visual QA CLI
+npm run inspect -- --persona=standard_user
+npm run inspect -- --persona=problem_user
+npm run inspect -- --persona=visual_user
+
+# Generate a consolidated JSON Visual QA audit report across all personas
+npm run report
+```
+
+---
+
 # What is this codebase?
 This is the Sauce Labs Sample Application which is designed to be used from desktop web browsers
 

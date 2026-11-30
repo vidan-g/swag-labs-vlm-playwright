@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-11-30T20:15:40.010Z",
+  "totalPersonasEvaluated": 3,
+  "results": [
+    {
+      "passed": true,
+      "score": 100,
+      "provider": "heuristic-ci",
+      "persona": "standard_user",
+      "route": "/inventory.html",
+      "summary": "Visual QA passed (100/100) for persona \"standard_user\" on /inventory.html.",
+      "findings": [],
+      "evaluatedAt": "2026-11-30T20:15:40.009Z"
+    },
+    {
+      "passed": false,
+      "score": 30,
+      "provider": "heuristic-ci",
+      "persona": "problem_user",
+      "route": "/inventory.html",
+      "summary": "Visual QA detected 2 visual regression(s) (30/100) for persona \"problem_user\" on /inventory.html.",
+      "findings": [
+        {
+          "id": "VLM-IMG-404-1",
+          "severity": "critical",
+          "category": "broken-image",
+          "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+          "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+          "confidence": 0.98
+        },
+        {
+          "id": "VLM-IMG-404-2",
+          "severity": "critical",
+          "category": "broken-image",
+          "description": "Product card \"Sauce Labs Bike Light\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+          "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Bike Light\"]",
+          "confidence": 0.98
+        }
+      ],
+      "evaluatedAt": "2026-11-30T20:15:40.010Z"
+    },
+    {
+      "passed": false,
+      "score": 25,
+      "provider": "heuristic-ci",
+      "persona": "visual_user",
+      "route": "/inventory.html",
+      "summary": "Visual QA detected 3 visual regression(s) (25/100) for persona \"visual_user\" on /inventory.html.",
+      "findings": [
+        {
+          "id": "VLM-IMG-404-1",
+          "severity": "critical",
+          "category": "broken-image",
+          "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+          "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+          "confidence": 0.98
+        },
+        {
+          "id": "VLM-LAYOUT-CTA-2",
+          "severity": "major",
+          "category": "layout-misalignment",
+          "description": "CTA button \"[data-test=\"add-to-cart-sauce-labs-backpack\"]\" is shifted by 24px from baseline card grid alignment.",
+          "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+          "confidence": 0.95
+        },
+        {
+          "id": "VLM-OVERLAP-HDR-3",
+          "severity": "major",
+          "category": "element-overlap",
+          "description": "Shopping cart badge overlaps or shifts out of the primary header container.",
+          "selectorHint": "#shopping_cart_container",
+          "confidence": 0.92
+        }
+      ],
+      "evaluatedAt": "2026-11-30T20:15:40.010Z"
+    }
+  ]
+}
