@@ -9,7 +9,7 @@ This repository showcases an incremental, production-grade **TypeScript + Playwr
   - Implement multi-provider VLM Visual QA client (`vlm-qa/src/vlmClient.ts`) supporting Gemini Vision, OpenAI Vision, and deterministic CI heuristic inspection.
   - Build the `vlm-qa` CLI (`vlm-qa/src/cli.ts`) to inspect Swag Labs personas (`standard_user`, `problem_user`, `visual_user`) and detect visual anomalies.
   - Add Day 1 automated test suite (`vlm-qa/tests/vlm-engine.test.ts`).
-- [ ] **Day 2 — Page Object Model (POM) & Authentication / Catalog Visual Contract Tests**
+- [x] **Day 2 — Page Object Model (POM) & Authentication / Catalog Visual Contract Tests**
   - Create typed Page Objects (`LoginPage`, `InventoryPage`, `CartPage`) in `vlm-qa/src/pages/`.
   - Add contract & visual anomaly detectors for product catalog cards, pricing alignment, and image aspect-ratio validation.
 - [ ] **Day 3 — Cart & Checkout End-to-End Flow + VLM Layout Shift Detector**
