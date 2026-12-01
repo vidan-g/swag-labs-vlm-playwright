@@ -25,7 +25,7 @@ npm run report
 # What is this codebase?
 This is the Sauce Labs Sample Application which is designed to be used from desktop web browsers
 
-![sample-app-web workflow](https://github.com/saucelabs/sample-app-web/actions/workflows/sample-app-web.yml/badge.svg)
+![Swag Labs Build & VLM Visual QA CI](https://github.com/vidan-g/swag-labs-vlm-playwright/actions/workflows/sample-app-web.yml/badge.svg)
 
 - [Setup](#setup)
   - [Requirements](#requirements)

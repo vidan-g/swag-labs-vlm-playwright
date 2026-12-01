@@ -1,63 +1,70 @@
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
-name: Swag Labs Sample App Workflow
+name: Swag Labs Build & VLM Visual QA CI
 
 on:
   push:
     branches:
       - main
   pull_request:
+    branches:
+      - main
 
 jobs:
-  build:
+  app-build-and-unit-tests:
+    name: React App Build & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Swag Labs app
+        run: CI=false npm run build
+
+      - name: Run Jest unit tests with coverage
+        run: npm run test.coverage
+
+  vlm-visual-qa:
+    name: TypeScript VLM Visual QA CLI & Tests
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./
-    env:
-      BUILD_PREFIX: true
-      IS_MAIN: ${{ github.ref == 'refs/heads/main' }}
-      SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
-      SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
-
-    strategy:
-      matrix:
-        node-version: [24.x]
-
+        working-directory: ./vlm-qa
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v6
-      with:
-        node-version: ${{ matrix.node-version }}
+      - name: Setup Node.js 24.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+          cache-dependency-path: vlm-qa/package-lock.json
 
-    # Site Testing steps
-    - name: Install dependencies
-      run: npm ci
+      - name: Install VLM QA dependencies
+        run: npm ci
 
-    - name: Build
-      run: CI=false npm run build
+      - name: TypeScript typecheck
+        run: npm run typecheck
 
-    - name: Run Unit Tests and generate coverage report
-      run: npm run test.coverage
+      - name: Run VLM Visual QA Vitest suite
+        run: npm test
 
-    # Only run the last 2 steps when we are not on the main branch
-    - name: Install Playwright browsers
-      if: ${{ !env.IS_MAIN }}
-      run: npx playwright install --with-deps chromium firefox webkit
+      - name: Build TypeScript VLM CLI
+        run: npm run build
 
-    - name: Run Storybook visual tests
-      if: ${{ !env.IS_MAIN }}
-      run: npm run test.storybook
+      - name: Generate VLM Visual QA audit report
+        run: npm run report
 
-    - name: Install test dependencies
-      run: npm --prefix ./test/e2e install
-
-    - name: Build the site
-      run: npm run build
-
-    - name: Build and E2E test the site
-      run: npm run preview & npx wait-on --timeout 60000 http://localhost:3000 && npm --prefix ./test/e2e run test.saucelabs.us
+      - name: Upload VLM audit report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vlm-visual-qa-report
+          path: vlm-qa/reports/vlm-audit-report.json

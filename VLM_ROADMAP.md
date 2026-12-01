@@ -23,3 +23,4 @@ This repository showcases an incremental, production-grade **TypeScript + Playwr
   - Add `vlm-qa export-html` to generate a standalone interactive HTML Visual QA & Accessibility report with severity badges and persona comparison matrices.
 - [ ] **Day 7 — GitHub Actions CI Pipeline & Automated Regression Gate**
   - Add `.github/workflows/vlm-qa-ci.yml` to run TypeScript typechecking, VLM CLI audits, and automated tests on every push and pull request.
+

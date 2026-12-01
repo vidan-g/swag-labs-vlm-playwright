@@ -49,3 +49,4 @@ describe('VLM Visual QA Engine — Swag Labs Personas', () => {
     expect(prompt).toContain('2. Verify cart badge alignment');
   });
 });
+

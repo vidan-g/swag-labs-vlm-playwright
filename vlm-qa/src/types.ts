@@ -60,3 +60,4 @@ export interface VlmEvaluationResult {
   findings: VlmVisualFinding[];
   evaluatedAt: string;
 }
+
