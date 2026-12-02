@@ -14,8 +14,44 @@ export type FindingCategory =
   | 'broken-image'
   | 'layout-misalignment'
   | 'element-overlap'
+  | 'layout-shift'
   | 'contrast'
   | 'typography-truncation';
+
+export interface BoundingBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface LayoutElementBox {
+  selector: string;
+  label?: string;
+  box: BoundingBox;
+}
+
+export interface LayoutShiftSample {
+  selector: string;
+  before: BoundingBox;
+  after: BoundingBox;
+  /** True if the shift occurred within 500ms of user input (excluded per Web Vitals CLS spec). */
+  hadRecentInput?: boolean;
+  /** Optional precomputed impact fraction in [0, 1]. */
+  impactFraction?: number;
+  /** Optional precomputed distance fraction in [0, 1]. */
+  distanceFraction?: number;
+  /** Optional precomputed CLS contribution for this shift entry. */
+  clsContribution?: number;
+}
+
+export type ClsRating = 'good' | 'needs-improvement' | 'poor';
+
+export interface ClsEvaluationSummary {
+  score: number;
+  rating: ClsRating;
+  overlapCount: number;
+}
 
 export interface VlmVisualFinding {
   id: string;
@@ -42,6 +78,9 @@ export interface DomVisualTelemetry {
     classList: string[];
   }>;
   overlappingHeaderIcons: boolean;
+  layoutElements?: LayoutElementBox[];
+  layoutShifts?: LayoutShiftSample[];
+  clsScore?: number;
 }
 
 export interface VlmInspectionRequest {
@@ -58,6 +97,7 @@ export interface VlmEvaluationResult {
   route: string;
   summary: string;
   findings: VlmVisualFinding[];
+  cls?: ClsEvaluationSummary;
   evaluatedAt: string;
 }
 

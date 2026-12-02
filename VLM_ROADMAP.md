@@ -12,7 +12,7 @@ This repository showcases an incremental, production-grade **TypeScript + Playwr
 - [x] **Day 2 — Page Object Model (POM) & Authentication / Catalog Visual Contract Tests**
   - Create typed Page Objects (`LoginPage`, `InventoryPage`, `CartPage`) in `vlm-qa/src/pages/`.
   - Add contract & visual anomaly detectors for product catalog cards, pricing alignment, and image aspect-ratio validation.
-- [ ] **Day 3 — Cart & Checkout End-to-End Flow + VLM Layout Shift Detector**
+- [x] **Day 3 — Cart & Checkout End-to-End Flow + VLM Layout Shift Detector**
   - Implement checkout funnel verification (`CheckoutStepOne`, `CheckoutStepTwo`, `CheckoutComplete`).
   - Add bounding-box overlap and Cumulative Layout Shift (CLS) scoring to the VLM evaluator.
 - [ ] **Day 4 — Multi-Viewport Responsive VLM Matrix (Mobile, Tablet, Desktop)**

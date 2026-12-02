@@ -1,9 +1,6 @@
-export interface BoundingBox {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
+import type { BoundingBox } from '../types.js';
+
+export type { BoundingBox };
 
 export interface LocatorLike {
   fill(value: string): Promise<void>;
@@ -41,3 +38,4 @@ export interface CatalogCardSnapshot {
     renderedHeight: number;
   };
 }
+

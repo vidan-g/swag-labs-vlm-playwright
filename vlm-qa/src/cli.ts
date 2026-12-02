@@ -19,8 +19,11 @@ async function runCli(): Promise<void> {
     const providerArg =
       (args.find((a) => a.startsWith('--provider='))?.split('=')[1] as VlmProvider | undefined) ??
       'heuristic-ci';
+    const routeArg =
+      args.find((a) => a.startsWith('--route='))?.split('=')[1] ??
+      '/inventory.html';
 
-    const telemetry = buildPersonaTelemetry(personaArg);
+    const telemetry = buildPersonaTelemetry(personaArg, routeArg);
     const result = await evaluateVisualQuality({ telemetry }, providerArg);
     console.log(JSON.stringify(result, null, 2));
     return;

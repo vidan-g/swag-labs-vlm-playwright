@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T17:45:11.424Z",
+  "generatedAt": "2026-12-02T08:33:46.593Z",
   "totalPersonasEvaluated": 3,
   "results": [
     {
@@ -8,9 +8,14 @@
       "provider": "heuristic-ci",
       "persona": "standard_user",
       "route": "/inventory.html",
-      "summary": "Visual QA passed (100/100) for persona \"standard_user\" on /inventory.html.",
+      "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html.",
       "findings": [],
-      "evaluatedAt": "2026-12-01T17:45:11.422Z"
+      "cls": {
+        "score": 0,
+        "rating": "good",
+        "overlapCount": 0
+      },
+      "evaluatedAt": "2026-12-02T08:33:46.591Z"
     },
     {
       "passed": false,
@@ -18,7 +23,7 @@
       "provider": "heuristic-ci",
       "persona": "problem_user",
       "route": "/inventory.html",
-      "summary": "Visual QA detected 2 visual regression(s) (30/100) for persona \"problem_user\" on /inventory.html.",
+      "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html.",
       "findings": [
         {
           "id": "VLM-IMG-404-1",
@@ -37,15 +42,20 @@
           "confidence": 0.98
         }
       ],
-      "evaluatedAt": "2026-12-01T17:45:11.423Z"
+      "cls": {
+        "score": 0,
+        "rating": "good",
+        "overlapCount": 0
+      },
+      "evaluatedAt": "2026-12-02T08:33:46.592Z"
     },
     {
       "passed": false,
-      "score": 25,
+      "score": 0,
       "provider": "heuristic-ci",
       "persona": "visual_user",
       "route": "/inventory.html",
-      "summary": "Visual QA detected 3 visual regression(s) (25/100) for persona \"visual_user\" on /inventory.html.",
+      "summary": "Visual QA detected 5 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html.",
       "findings": [
         {
           "id": "VLM-IMG-404-1",
@@ -70,9 +80,30 @@
           "description": "Shopping cart badge overlaps or shifts out of the primary header container.",
           "selectorHint": "#shopping_cart_container",
           "confidence": 0.92
+        },
+        {
+          "id": "VLM-BBOX-OVERLAP-1",
+          "severity": "major",
+          "category": "element-overlap",
+          "description": "Bounding boxes for \"Backpack price tag\" and \"Backpack Add to Cart CTA\" overlap by 24x22px (28% of smaller element).",
+          "selectorHint": ".inventory_item_price, [data-test=\"add-to-cart-sauce-labs-backpack\"]",
+          "confidence": 0.97
+        },
+        {
+          "id": "VLM-CLS-WARN",
+          "severity": "major",
+          "category": "layout-shift",
+          "description": "Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).",
+          "selectorHint": ".inventory_list",
+          "confidence": 0.96
         }
       ],
-      "evaluatedAt": "2026-12-01T17:45:11.423Z"
+      "cls": {
+        "score": 0.144,
+        "rating": "needs-improvement",
+        "overlapCount": 2
+      },
+      "evaluatedAt": "2026-12-02T08:33:46.592Z"
     }
   ]
 }

@@ -1,4 +1,8 @@
 import {
+  detectBoundingBoxOverlaps,
+  evaluateLayoutShift,
+} from './layoutShiftDetector.js';
+import {
   DomVisualTelemetry,
   SwagLabsPersona,
   VlmEvaluationResult,
@@ -43,6 +47,7 @@ export function buildPersonaTelemetry(
       ],
       misalignedButtons: [],
       overlappingHeaderIcons: false,
+      clsScore: 0,
     };
   }
 
@@ -73,6 +78,27 @@ export function buildPersonaTelemetry(
         },
       ],
       overlappingHeaderIcons: true,
+      layoutElements: [
+        {
+          selector: '.inventory_item_price',
+          label: 'Backpack price tag',
+          box: { x: 40, y: 310, width: 80, height: 24 },
+        },
+        {
+          selector: '[data-test="add-to-cart-sauce-labs-backpack"]',
+          label: 'Backpack Add to Cart CTA',
+          box: { x: 96, y: 312, width: 130, height: 36 },
+        },
+      ],
+      layoutShifts: [
+        {
+          selector: '.inventory_list',
+          before: { x: 20, y: 120, width: 1400, height: 600 },
+          after: { x: 20, y: 240, width: 1400, height: 600 },
+          impactFraction: 0.72,
+          distanceFraction: 0.2,
+        },
+      ],
     };
   }
 
@@ -96,6 +122,19 @@ export function buildPersonaTelemetry(
     ],
     misalignedButtons: [],
     overlappingHeaderIcons: false,
+    layoutElements: [
+      {
+        selector: '.inventory_item_price',
+        label: 'Backpack price tag',
+        box: { x: 40, y: 310, width: 65, height: 24 },
+      },
+      {
+        selector: '[data-test="add-to-cart-sauce-labs-backpack"]',
+        label: 'Backpack Add to Cart CTA',
+        box: { x: 200, y: 304, width: 130, height: 36 },
+      },
+    ],
+    clsScore: 0,
   };
 }
 
@@ -109,7 +148,8 @@ export function buildVlmSystemPrompt(req: VlmInspectionRequest): string {
       : [
           '1. Verify all product catalog thumbnails match their product titles and are not placeholder/404 images.',
           '2. Verify all "Add to Cart" CTA buttons align horizontally within their product cards.',
-          '3. Check top navigation and shopping cart icon for visual overlap or clipping.',
+          '3. Check top navigation, shopping cart icon, and pricebars for bounding-box overlap or clipping.',
+          '4. Evaluate post-render layout stability (Cumulative Layout Shift <= 0.1).',
         ].join('\n');
 
   return [
@@ -187,16 +227,33 @@ export async function evaluateVisualQuality(
     });
   }
 
+  // 4. Detect pairwise bounding-box overlaps across tracked UI elements
+  let bboxOverlapCount = 0;
+  if (telemetry.layoutElements && telemetry.layoutElements.length > 1) {
+    const overlapResult = detectBoundingBoxOverlaps(telemetry.layoutElements);
+    bboxOverlapCount = overlapResult.overlaps.length;
+    findings.push(...overlapResult.findings);
+  }
+
+  // 5. Evaluate Cumulative Layout Shift (CLS)
+  const clsEval = evaluateLayoutShift({
+    shifts: telemetry.layoutShifts,
+    clsScore: telemetry.clsScore,
+    viewport: telemetry.viewport,
+  });
+  findings.push(...clsEval.findings);
+
   const totalPenalty = findings.reduce(
     (sum, f) => sum + SEVERITY_PENALTY[f.severity],
     0
   );
   const score = Math.max(0, 100 - totalPenalty);
-  const passed = findings.every((f) => f.severity !== 'critical' && f.severity !== 'major') && score >= 85;
+  const passed =
+    findings.every((f) => f.severity !== 'critical' && f.severity !== 'major') && score >= 85;
 
   const summary = passed
-    ? `Visual QA passed (${score}/100) for persona "${telemetry.persona}" on ${telemetry.route}.`
-    : `Visual QA detected ${findings.length} visual regression(s) (${score}/100) for persona "${telemetry.persona}" on ${telemetry.route}.`;
+    ? `Visual QA passed (${score}/100, CLS ${clsEval.clsScore.toFixed(3)}) for persona "${telemetry.persona}" on ${telemetry.route}.`
+    : `Visual QA detected ${findings.length} visual regression(s) (${score}/100, CLS ${clsEval.clsScore.toFixed(3)}) for persona "${telemetry.persona}" on ${telemetry.route}.`;
 
   return {
     passed,
@@ -206,6 +263,11 @@ export async function evaluateVisualQuality(
     route: telemetry.route,
     summary,
     findings,
+    cls: {
+      score: clsEval.clsScore,
+      rating: clsEval.rating,
+      overlapCount: bboxOverlapCount + (telemetry.overlappingHeaderIcons ? 1 : 0),
+    },
     evaluatedAt: new Date().toISOString(),
   };
 }
