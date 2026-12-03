@@ -15,8 +15,19 @@ export type FindingCategory =
   | 'layout-misalignment'
   | 'element-overlap'
   | 'layout-shift'
+  | 'responsive-overflow'
   | 'contrast'
   | 'typography-truncation';
+
+export type ViewportProfileName = 'mobile' | 'tablet' | 'desktop';
+
+export interface ViewportProfile {
+  name: ViewportProfileName;
+  label: string;
+  width: number;
+  height: number;
+  isMobile: boolean;
+}
 
 export interface BoundingBox {
   x: number;
@@ -53,6 +64,13 @@ export interface ClsEvaluationSummary {
   overlapCount: number;
 }
 
+export interface ResponsiveOverflowSummary {
+  profile: ViewportProfileName;
+  hasOverflow: boolean;
+  horizontalOverflowPx: number;
+  overflowingElementCount: number;
+}
+
 export interface VlmVisualFinding {
   id: string;
   severity: FindingSeverity;
@@ -81,6 +99,8 @@ export interface DomVisualTelemetry {
   layoutElements?: LayoutElementBox[];
   layoutShifts?: LayoutShiftSample[];
   clsScore?: number;
+  documentScrollWidth?: number;
+  documentClientWidth?: number;
 }
 
 export interface VlmInspectionRequest {
@@ -98,6 +118,13 @@ export interface VlmEvaluationResult {
   summary: string;
   findings: VlmVisualFinding[];
   cls?: ClsEvaluationSummary;
+  viewport?: {
+    profile: ViewportProfileName;
+    label: string;
+    width: number;
+    height: number;
+  };
+  responsive?: ResponsiveOverflowSummary;
   evaluatedAt: string;
 }
 

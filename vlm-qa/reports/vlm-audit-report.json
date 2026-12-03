@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T08:33:46.593Z",
+  "generatedAt": "2026-12-03T08:42:28.765Z",
   "totalPersonasEvaluated": 3,
   "results": [
     {
@@ -8,14 +8,26 @@
       "provider": "heuristic-ci",
       "persona": "standard_user",
       "route": "/inventory.html",
-      "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html.",
+      "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (1440x900).",
       "findings": [],
       "cls": {
         "score": 0,
         "rating": "good",
         "overlapCount": 0
       },
-      "evaluatedAt": "2026-12-02T08:33:46.591Z"
+      "viewport": {
+        "profile": "desktop",
+        "label": "Desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "responsive": {
+        "profile": "desktop",
+        "hasOverflow": false,
+        "horizontalOverflowPx": 0,
+        "overflowingElementCount": 0
+      },
+      "evaluatedAt": "2026-12-03T08:42:28.763Z"
     },
     {
       "passed": false,
@@ -23,7 +35,7 @@
       "provider": "heuristic-ci",
       "persona": "problem_user",
       "route": "/inventory.html",
-      "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html.",
+      "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (1440x900).",
       "findings": [
         {
           "id": "VLM-IMG-404-1",
@@ -47,7 +59,19 @@
         "rating": "good",
         "overlapCount": 0
       },
-      "evaluatedAt": "2026-12-02T08:33:46.592Z"
+      "viewport": {
+        "profile": "desktop",
+        "label": "Desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "responsive": {
+        "profile": "desktop",
+        "hasOverflow": false,
+        "horizontalOverflowPx": 0,
+        "overflowingElementCount": 0
+      },
+      "evaluatedAt": "2026-12-03T08:42:28.763Z"
     },
     {
       "passed": false,
@@ -55,7 +79,7 @@
       "provider": "heuristic-ci",
       "persona": "visual_user",
       "route": "/inventory.html",
-      "summary": "Visual QA detected 5 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html.",
+      "summary": "Visual QA detected 5 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (1440x900).",
       "findings": [
         {
           "id": "VLM-IMG-404-1",
@@ -103,7 +127,595 @@
         "rating": "needs-improvement",
         "overlapCount": 2
       },
-      "evaluatedAt": "2026-12-02T08:33:46.592Z"
+      "viewport": {
+        "profile": "desktop",
+        "label": "Desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "responsive": {
+        "profile": "desktop",
+        "hasOverflow": false,
+        "horizontalOverflowPx": 0,
+        "overflowingElementCount": 0
+      },
+      "evaluatedAt": "2026-12-03T08:42:28.764Z"
+    }
+  ],
+  "responsiveMatrix": [
+    {
+      "persona": "standard_user",
+      "route": "/inventory.html",
+      "provider": "heuristic-ci",
+      "passed": true,
+      "overallScore": 100,
+      "viewportsEvaluated": 3,
+      "failedViewports": [],
+      "entries": [
+        {
+          "profile": {
+            "name": "mobile",
+            "label": "Mobile (iPhone)",
+            "width": 375,
+            "height": 812,
+            "isMobile": true
+          },
+          "result": {
+            "passed": true,
+            "score": 100,
+            "provider": "heuristic-ci",
+            "persona": "standard_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (375x812).",
+            "findings": [],
+            "cls": {
+              "score": 0,
+              "rating": "good",
+              "overlapCount": 0
+            },
+            "viewport": {
+              "profile": "mobile",
+              "label": "Mobile (iPhone)",
+              "width": 375,
+              "height": 812
+            },
+            "responsive": {
+              "profile": "mobile",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+          }
+        },
+        {
+          "profile": {
+            "name": "tablet",
+            "label": "Tablet (iPad)",
+            "width": 768,
+            "height": 1024,
+            "isMobile": true
+          },
+          "result": {
+            "passed": true,
+            "score": 100,
+            "provider": "heuristic-ci",
+            "persona": "standard_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (768x1024).",
+            "findings": [],
+            "cls": {
+              "score": 0,
+              "rating": "good",
+              "overlapCount": 0
+            },
+            "viewport": {
+              "profile": "tablet",
+              "label": "Tablet (iPad)",
+              "width": 768,
+              "height": 1024
+            },
+            "responsive": {
+              "profile": "tablet",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+          }
+        },
+        {
+          "profile": {
+            "name": "desktop",
+            "label": "Desktop",
+            "width": 1440,
+            "height": 900,
+            "isMobile": false
+          },
+          "result": {
+            "passed": true,
+            "score": 100,
+            "provider": "heuristic-ci",
+            "persona": "standard_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (1440x900).",
+            "findings": [],
+            "cls": {
+              "score": 0,
+              "rating": "good",
+              "overlapCount": 0
+            },
+            "viewport": {
+              "profile": "desktop",
+              "label": "Desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "responsive": {
+              "profile": "desktop",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+          }
+        }
+      ],
+      "evaluatedAt": "2026-12-03T08:42:28.763Z"
+    },
+    {
+      "persona": "problem_user",
+      "route": "/inventory.html",
+      "provider": "heuristic-ci",
+      "passed": false,
+      "overallScore": 30,
+      "viewportsEvaluated": 3,
+      "failedViewports": [
+        "mobile",
+        "tablet",
+        "desktop"
+      ],
+      "entries": [
+        {
+          "profile": {
+            "name": "mobile",
+            "label": "Mobile (iPhone)",
+            "width": 375,
+            "height": 812,
+            "isMobile": true
+          },
+          "result": {
+            "passed": false,
+            "score": 30,
+            "provider": "heuristic-ci",
+            "persona": "problem_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (375x812).",
+            "findings": [
+              {
+                "id": "VLM-IMG-404-1",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-IMG-404-2",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Bike Light\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Bike Light\"]",
+                "confidence": 0.98
+              }
+            ],
+            "cls": {
+              "score": 0,
+              "rating": "good",
+              "overlapCount": 0
+            },
+            "viewport": {
+              "profile": "mobile",
+              "label": "Mobile (iPhone)",
+              "width": 375,
+              "height": 812
+            },
+            "responsive": {
+              "profile": "mobile",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+          }
+        },
+        {
+          "profile": {
+            "name": "tablet",
+            "label": "Tablet (iPad)",
+            "width": 768,
+            "height": 1024,
+            "isMobile": true
+          },
+          "result": {
+            "passed": false,
+            "score": 30,
+            "provider": "heuristic-ci",
+            "persona": "problem_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (768x1024).",
+            "findings": [
+              {
+                "id": "VLM-IMG-404-1",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-IMG-404-2",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Bike Light\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Bike Light\"]",
+                "confidence": 0.98
+              }
+            ],
+            "cls": {
+              "score": 0,
+              "rating": "good",
+              "overlapCount": 0
+            },
+            "viewport": {
+              "profile": "tablet",
+              "label": "Tablet (iPad)",
+              "width": 768,
+              "height": 1024
+            },
+            "responsive": {
+              "profile": "tablet",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+          }
+        },
+        {
+          "profile": {
+            "name": "desktop",
+            "label": "Desktop",
+            "width": 1440,
+            "height": 900,
+            "isMobile": false
+          },
+          "result": {
+            "passed": false,
+            "score": 30,
+            "provider": "heuristic-ci",
+            "persona": "problem_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (1440x900).",
+            "findings": [
+              {
+                "id": "VLM-IMG-404-1",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-IMG-404-2",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Bike Light\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Bike Light\"]",
+                "confidence": 0.98
+              }
+            ],
+            "cls": {
+              "score": 0,
+              "rating": "good",
+              "overlapCount": 0
+            },
+            "viewport": {
+              "profile": "desktop",
+              "label": "Desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "responsive": {
+              "profile": "desktop",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+          }
+        }
+      ],
+      "evaluatedAt": "2026-12-03T08:42:28.763Z"
+    },
+    {
+      "persona": "visual_user",
+      "route": "/inventory.html",
+      "provider": "heuristic-ci",
+      "passed": false,
+      "overallScore": 0,
+      "viewportsEvaluated": 3,
+      "failedViewports": [
+        "mobile",
+        "tablet",
+        "desktop"
+      ],
+      "entries": [
+        {
+          "profile": {
+            "name": "mobile",
+            "label": "Mobile (iPhone)",
+            "width": 375,
+            "height": 812,
+            "isMobile": true
+          },
+          "result": {
+            "passed": false,
+            "score": 0,
+            "provider": "heuristic-ci",
+            "persona": "visual_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA detected 7 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (375x812).",
+            "findings": [
+              {
+                "id": "VLM-IMG-404-1",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-LAYOUT-CTA-2",
+                "severity": "major",
+                "category": "layout-misalignment",
+                "description": "CTA button \"[data-test=\"add-to-cart-sauce-labs-backpack\"]\" is shifted by 24px from baseline card grid alignment.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.95
+              },
+              {
+                "id": "VLM-OVERLAP-HDR-3",
+                "severity": "major",
+                "category": "element-overlap",
+                "description": "Shopping cart badge overlaps or shifts out of the primary header container.",
+                "selectorHint": "#shopping_cart_container",
+                "confidence": 0.92
+              },
+              {
+                "id": "VLM-BBOX-OVERLAP-1",
+                "severity": "critical",
+                "category": "element-overlap",
+                "description": "Bounding boxes for \"Backpack price tag\" and \"Backpack Add to Cart CTA\" overlap by 46x22px (53% of smaller element).",
+                "selectorHint": ".inventory_item_price, [data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.97
+              },
+              {
+                "id": "VLM-CLS-WARN",
+                "severity": "major",
+                "category": "layout-shift",
+                "description": "Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).",
+                "selectorHint": ".inventory_list",
+                "confidence": 0.96
+              },
+              {
+                "id": "VLM-RESP-DOC-OVERFLOW",
+                "severity": "critical",
+                "category": "responsive-overflow",
+                "description": "Document scrollWidth (419px) exceeds Mobile (iPhone) viewport width (375px) by 44px, causing horizontal overflow.",
+                "selectorHint": "html, body",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-RESP-EL-OVERFLOW-1",
+                "severity": "critical",
+                "category": "responsive-overflow",
+                "description": "Element \"Backpack Add to Cart CTA\" overflows the Mobile (iPhone) (375x812) right boundary by 34px.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.96
+              }
+            ],
+            "cls": {
+              "score": 0.144,
+              "rating": "needs-improvement",
+              "overlapCount": 2
+            },
+            "viewport": {
+              "profile": "mobile",
+              "label": "Mobile (iPhone)",
+              "width": 375,
+              "height": 812
+            },
+            "responsive": {
+              "profile": "mobile",
+              "hasOverflow": true,
+              "horizontalOverflowPx": 44,
+              "overflowingElementCount": 1
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.764Z"
+          }
+        },
+        {
+          "profile": {
+            "name": "tablet",
+            "label": "Tablet (iPad)",
+            "width": 768,
+            "height": 1024,
+            "isMobile": true
+          },
+          "result": {
+            "passed": false,
+            "score": 0,
+            "provider": "heuristic-ci",
+            "persona": "visual_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA detected 7 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (768x1024).",
+            "findings": [
+              {
+                "id": "VLM-IMG-404-1",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-LAYOUT-CTA-2",
+                "severity": "major",
+                "category": "layout-misalignment",
+                "description": "CTA button \"[data-test=\"add-to-cart-sauce-labs-backpack\"]\" is shifted by 24px from baseline card grid alignment.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.95
+              },
+              {
+                "id": "VLM-OVERLAP-HDR-3",
+                "severity": "major",
+                "category": "element-overlap",
+                "description": "Shopping cart badge overlaps or shifts out of the primary header container.",
+                "selectorHint": "#shopping_cart_container",
+                "confidence": 0.92
+              },
+              {
+                "id": "VLM-BBOX-OVERLAP-1",
+                "severity": "critical",
+                "category": "element-overlap",
+                "description": "Bounding boxes for \"Backpack price tag\" and \"Backpack Add to Cart CTA\" overlap by 46x22px (53% of smaller element).",
+                "selectorHint": ".inventory_item_price, [data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.97
+              },
+              {
+                "id": "VLM-CLS-WARN",
+                "severity": "major",
+                "category": "layout-shift",
+                "description": "Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).",
+                "selectorHint": ".inventory_list",
+                "confidence": 0.96
+              },
+              {
+                "id": "VLM-RESP-DOC-OVERFLOW",
+                "severity": "critical",
+                "category": "responsive-overflow",
+                "description": "Document scrollWidth (812px) exceeds Tablet (iPad) viewport width (768px) by 44px, causing horizontal overflow.",
+                "selectorHint": "html, body",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-RESP-EL-OVERFLOW-1",
+                "severity": "critical",
+                "category": "responsive-overflow",
+                "description": "Element \"Backpack Add to Cart CTA\" overflows the Tablet (iPad) (768x1024) right boundary by 34px.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.96
+              }
+            ],
+            "cls": {
+              "score": 0.144,
+              "rating": "needs-improvement",
+              "overlapCount": 2
+            },
+            "viewport": {
+              "profile": "tablet",
+              "label": "Tablet (iPad)",
+              "width": 768,
+              "height": 1024
+            },
+            "responsive": {
+              "profile": "tablet",
+              "hasOverflow": true,
+              "horizontalOverflowPx": 44,
+              "overflowingElementCount": 1
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.764Z"
+          }
+        },
+        {
+          "profile": {
+            "name": "desktop",
+            "label": "Desktop",
+            "width": 1440,
+            "height": 900,
+            "isMobile": false
+          },
+          "result": {
+            "passed": false,
+            "score": 0,
+            "provider": "heuristic-ci",
+            "persona": "visual_user",
+            "route": "/inventory.html",
+            "summary": "Visual QA detected 5 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (1440x900).",
+            "findings": [
+              {
+                "id": "VLM-IMG-404-1",
+                "severity": "critical",
+                "category": "broken-image",
+                "description": "Product card \"Sauce Labs Backpack\" renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.",
+                "selectorHint": ".inventory_item_img img[alt=\"Sauce Labs Backpack\"]",
+                "confidence": 0.98
+              },
+              {
+                "id": "VLM-LAYOUT-CTA-2",
+                "severity": "major",
+                "category": "layout-misalignment",
+                "description": "CTA button \"[data-test=\"add-to-cart-sauce-labs-backpack\"]\" is shifted by 24px from baseline card grid alignment.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.95
+              },
+              {
+                "id": "VLM-OVERLAP-HDR-3",
+                "severity": "major",
+                "category": "element-overlap",
+                "description": "Shopping cart badge overlaps or shifts out of the primary header container.",
+                "selectorHint": "#shopping_cart_container",
+                "confidence": 0.92
+              },
+              {
+                "id": "VLM-BBOX-OVERLAP-1",
+                "severity": "major",
+                "category": "element-overlap",
+                "description": "Bounding boxes for \"Backpack price tag\" and \"Backpack Add to Cart CTA\" overlap by 24x22px (28% of smaller element).",
+                "selectorHint": ".inventory_item_price, [data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.97
+              },
+              {
+                "id": "VLM-CLS-WARN",
+                "severity": "major",
+                "category": "layout-shift",
+                "description": "Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).",
+                "selectorHint": ".inventory_list",
+                "confidence": 0.96
+              }
+            ],
+            "cls": {
+              "score": 0.144,
+              "rating": "needs-improvement",
+              "overlapCount": 2
+            },
+            "viewport": {
+              "profile": "desktop",
+              "label": "Desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "responsive": {
+              "profile": "desktop",
+              "hasOverflow": false,
+              "horizontalOverflowPx": 0,
+              "overflowingElementCount": 0
+            },
+            "evaluatedAt": "2026-12-03T08:42:28.764Z"
+          }
+        }
+      ],
+      "evaluatedAt": "2026-12-03T08:42:28.764Z"
     }
   ]
 }

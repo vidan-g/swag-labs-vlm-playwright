@@ -15,7 +15,7 @@ This repository showcases an incremental, production-grade **TypeScript + Playwr
 - [x] **Day 3 — Cart & Checkout End-to-End Flow + VLM Layout Shift Detector**
   - Implement checkout funnel verification (`CheckoutStepOne`, `CheckoutStepTwo`, `CheckoutComplete`).
   - Add bounding-box overlap and Cumulative Layout Shift (CLS) scoring to the VLM evaluator.
-- [ ] **Day 4 — Multi-Viewport Responsive VLM Matrix (Mobile, Tablet, Desktop)**
+- [x] **Day 4 — Multi-Viewport Responsive VLM Matrix (Mobile, Tablet, Desktop)**
   - Add viewport-aware VLM prompt rubrics and responsive overflow detection across `375x812` (iPhone), `768x1024` (iPad), and `1440x900` (Desktop).
 - [ ] **Day 5 — Axe-Core Accessibility + Multimodal VLM UX Audit**
   - Combine WCAG 2.1 AA accessibility rules (`@axe-core/playwright`) with VLM visual contrast and hierarchy inspection.

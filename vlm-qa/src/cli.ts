@@ -1,7 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { parseViewportArg } from './responsiveMatrix.js';
 import { SwagLabsPersona, VlmProvider } from './types.js';
-import { buildPersonaTelemetry, evaluateVisualQuality } from './vlmClient.js';
+import {
+  buildPersonaTelemetry,
+  evaluateResponsiveMatrix,
+  evaluateVisualQuality,
+} from './vlmClient.js';
 
 const ALL_PERSONAS: SwagLabsPersona[] = [
   'standard_user',
@@ -9,34 +14,79 @@ const ALL_PERSONAS: SwagLabsPersona[] = [
   'visual_user',
 ];
 
+function getArgValue(args: string[], prefix: string): string | undefined {
+  return args.find((a) => a.startsWith(prefix))?.slice(prefix.length);
+}
+
 async function runCli(): Promise<void> {
   const [command = 'inspect', ...args] = process.argv.slice(2);
 
   if (command === 'inspect') {
     const personaArg =
-      (args.find((a) => a.startsWith('--persona='))?.split('=')[1] as SwagLabsPersona | undefined) ??
+      (getArgValue(args, '--persona=') as SwagLabsPersona | undefined) ??
       'standard_user';
     const providerArg =
-      (args.find((a) => a.startsWith('--provider='))?.split('=')[1] as VlmProvider | undefined) ??
+      (getArgValue(args, '--provider=') as VlmProvider | undefined) ??
       'heuristic-ci';
-    const routeArg =
-      args.find((a) => a.startsWith('--route='))?.split('=')[1] ??
-      '/inventory.html';
+    const routeArg = getArgValue(args, '--route=') ?? '/inventory.html';
+    const viewportProfile = parseViewportArg(getArgValue(args, '--viewport='));
 
-    const telemetry = buildPersonaTelemetry(personaArg, routeArg);
+    const telemetry = buildPersonaTelemetry(personaArg, routeArg, {
+      width: viewportProfile.width,
+      height: viewportProfile.height,
+    });
     const result = await evaluateVisualQuality({ telemetry }, providerArg);
     console.log(JSON.stringify(result, null, 2));
     return;
   }
 
+  if (command === 'matrix') {
+    const personaArg = getArgValue(args, '--persona=');
+    const providerArg =
+      (getArgValue(args, '--provider=') as VlmProvider | undefined) ??
+      'heuristic-ci';
+    const routeArg = getArgValue(args, '--route=') ?? '/inventory.html';
+    const personas =
+      personaArg && personaArg !== 'all'
+        ? [personaArg as SwagLabsPersona]
+        : ALL_PERSONAS;
+
+    const matrixReports = [];
+    for (const persona of personas) {
+      matrixReports.push(
+        await evaluateResponsiveMatrix({
+          persona,
+          route: routeArg,
+          provider: providerArg,
+        })
+      );
+    }
+
+    console.log(
+      JSON.stringify(
+        matrixReports.length === 1 ? matrixReports[0] : matrixReports,
+        null,
+        2
+      )
+    );
+    return;
+  }
+
   if (command === 'report') {
     const outArg =
-      args.find((a) => a.startsWith('--out='))?.split('=')[1] ??
-      'reports/vlm-audit-report.json';
+      getArgValue(args, '--out=') ?? 'reports/vlm-audit-report.json';
     const results = [];
+    const responsiveMatrix = [];
+
     for (const persona of ALL_PERSONAS) {
       const telemetry = buildPersonaTelemetry(persona);
       results.push(await evaluateVisualQuality({ telemetry }, 'heuristic-ci'));
+      responsiveMatrix.push(
+        await evaluateResponsiveMatrix({
+          persona,
+          provider: 'heuristic-ci',
+        })
+      );
     }
 
     const reportPath = path.resolve(process.cwd(), outArg);
@@ -48,6 +98,7 @@ async function runCli(): Promise<void> {
           generatedAt: new Date().toISOString(),
           totalPersonasEvaluated: results.length,
           results,
+          responsiveMatrix,
         },
         null,
         2
@@ -66,7 +117,7 @@ async function runCli(): Promise<void> {
   }
 
   console.error(
-    `Unknown command "${command}". Available commands: inspect, report, roadmap`
+    `Unknown command "${command}". Available commands: inspect, matrix, report, roadmap`
   );
   process.exitCode = 1;
 }
