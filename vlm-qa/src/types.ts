@@ -17,7 +17,9 @@ export type FindingCategory =
   | 'layout-shift'
   | 'responsive-overflow'
   | 'contrast'
-  | 'typography-truncation';
+  | 'typography-truncation'
+  | 'accessibility'
+  | 'visual-hierarchy';
 
 export type ViewportProfileName = 'mobile' | 'tablet' | 'desktop';
 
@@ -71,6 +73,54 @@ export interface ResponsiveOverflowSummary {
   overflowingElementCount: number;
 }
 
+export type WcagImpact = 'critical' | 'serious' | 'moderate' | 'minor';
+
+export interface AxeViolationNodeInput {
+  target: unknown[];
+  html?: string;
+  failureSummary?: string;
+}
+
+export interface AxeViolationInput {
+  id: string;
+  impact?: WcagImpact | null;
+  description: string;
+  help: string;
+  helpUrl?: string;
+  tags: string[];
+  nodes: AxeViolationNodeInput[];
+}
+
+export interface ContrastSample {
+  selector: string;
+  label?: string;
+  foregroundHex: string;
+  backgroundHex: string;
+  fontSizePx: number;
+  fontWeight?: number | string;
+}
+
+export interface VisualHierarchySample {
+  headingLevels: number[];
+  h1FontSizePx?: number;
+  bodyFontSizePx?: number;
+  primaryCtaFontSizePx?: number;
+  hasLandmarkMain?: boolean;
+  hasSingleH1?: boolean;
+}
+
+export interface AccessibilityAuditSummary {
+  wcagLevel: 'WCAG2.1AA';
+  totalViolations: number;
+  criticalCount: number;
+  seriousCount: number;
+  moderateCount: number;
+  minorCount: number;
+  contrastFailures: number;
+  hierarchyIssues: number;
+  accessibilityScore: number;
+}
+
 export interface VlmVisualFinding {
   id: string;
   severity: FindingSeverity;
@@ -101,12 +151,16 @@ export interface DomVisualTelemetry {
   clsScore?: number;
   documentScrollWidth?: number;
   documentClientWidth?: number;
+  axeViolations?: AxeViolationInput[];
+  contrastSamples?: ContrastSample[];
+  visualHierarchy?: VisualHierarchySample;
 }
 
 export interface VlmInspectionRequest {
   telemetry: DomVisualTelemetry;
   screenshotBase64?: string;
   rubric?: string[];
+  includeAccessibilityRubric?: boolean;
 }
 
 export interface VlmEvaluationResult {
@@ -125,6 +179,7 @@ export interface VlmEvaluationResult {
     height: number;
   };
   responsive?: ResponsiveOverflowSummary;
+  accessibility?: AccessibilityAuditSummary;
   evaluatedAt: string;
 }
 

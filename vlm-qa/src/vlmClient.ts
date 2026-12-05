@@ -1,4 +1,8 @@
 import {
+  buildAccessibilityRubric,
+  evaluateAccessibilityAndUx,
+} from './accessibilityAudit.js';
+import {
   detectBoundingBoxOverlaps,
   evaluateLayoutShift,
 } from './layoutShiftDetector.js';
@@ -62,6 +66,25 @@ export function buildPersonaTelemetry(
       documentScrollWidth: viewport.width,
       documentClientWidth: viewport.width,
       clsScore: 0,
+      axeViolations: [],
+      contrastSamples: [
+        {
+          selector: '.inventory_item_name',
+          label: 'Product Title',
+          foregroundHex: '#18583a',
+          backgroundHex: '#ffffff',
+          fontSizePx: 16,
+          fontWeight: 700,
+        },
+      ],
+      visualHierarchy: {
+        headingLevels: [1, 2],
+        h1FontSizePx: 24,
+        bodyFontSizePx: 14,
+        primaryCtaFontSizePx: 16,
+        hasLandmarkMain: true,
+        hasSingleH1: true,
+      },
     };
   }
 
@@ -117,6 +140,39 @@ export function buildPersonaTelemetry(
           distanceFraction: 0.2,
         },
       ],
+      axeViolations: [
+        {
+          id: 'color-contrast',
+          impact: 'serious',
+          description: 'Ensures the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds',
+          help: 'Elements must meet minimum color contrast ratio thresholds',
+          tags: ['wcag2aa', 'wcag143'],
+          nodes: [
+            {
+              target: ['[data-test="add-to-cart-sauce-labs-backpack"]'],
+              html: '<button class="btn btn_primary btn_Visual_failure">Add to cart</button>',
+            },
+          ],
+        },
+      ],
+      contrastSamples: [
+        {
+          selector: '.inventory_item_price',
+          label: 'Backpack price tag',
+          foregroundHex: '#9aa3ab',
+          backgroundHex: '#ffffff',
+          fontSizePx: 14,
+          fontWeight: 500,
+        },
+      ],
+      visualHierarchy: {
+        headingLevels: [1, 3],
+        h1FontSizePx: 14,
+        bodyFontSizePx: 14,
+        primaryCtaFontSizePx: 12,
+        hasLandmarkMain: false,
+        hasSingleH1: true,
+      },
     };
   }
 
@@ -156,6 +212,41 @@ export function buildPersonaTelemetry(
       },
     ],
     clsScore: 0,
+    axeViolations: [],
+    contrastSamples: [
+      {
+        selector: '.inventory_item_name',
+        label: 'Product Title',
+        foregroundHex: '#18583a',
+        backgroundHex: '#ffffff',
+        fontSizePx: 16,
+        fontWeight: 700,
+      },
+      {
+        selector: '.inventory_item_price',
+        label: 'Product Price',
+        foregroundHex: '#132322',
+        backgroundHex: '#ffffff',
+        fontSizePx: 16,
+        fontWeight: 700,
+      },
+      {
+        selector: '[data-test="add-to-cart-sauce-labs-backpack"]',
+        label: 'Add to Cart CTA',
+        foregroundHex: '#132322',
+        backgroundHex: '#3ddc91',
+        fontSizePx: 16,
+        fontWeight: 600,
+      },
+    ],
+    visualHierarchy: {
+      headingLevels: [1, 2],
+      h1FontSizePx: 24,
+      bodyFontSizePx: 14,
+      primaryCtaFontSizePx: 16,
+      hasLandmarkMain: true,
+      hasSingleH1: true,
+    },
   };
 }
 
@@ -164,7 +255,13 @@ export function buildPersonaTelemetry(
  */
 export function buildVlmSystemPrompt(req: VlmInspectionRequest): string {
   const profile = classifyViewport(req.telemetry.viewport);
-  const rubricLines = buildViewportRubric(req.telemetry.viewport, req.rubric)
+  const baseRubric = buildViewportRubric(req.telemetry.viewport, req.rubric);
+  const fullRubric =
+    req.includeAccessibilityRubric && (!req.rubric || req.rubric.length === 0)
+      ? [...baseRubric, ...buildAccessibilityRubric(req.telemetry.viewport)]
+      : baseRubric;
+
+  const rubricLines = fullRubric
     .map((rule, i) => `${i + 1}. ${rule}`)
     .join('\n');
 
@@ -177,6 +274,16 @@ export function buildVlmSystemPrompt(req: VlmInspectionRequest): string {
     rubricLines,
     'Return structured JSON findings with severity (critical|major|minor), category, description, and selectorHint.',
   ].join('\n');
+}
+
+/**
+ * Builds a multimodal UX system prompt combining viewport layout rules with WCAG 2.1 AA contrast and hierarchy criteria.
+ */
+export function buildMultimodalUxPrompt(req: VlmInspectionRequest): string {
+  return buildVlmSystemPrompt({
+    ...req,
+    includeAccessibilityRubric: true,
+  });
 }
 
 /**
@@ -269,6 +376,14 @@ export async function evaluateVisualQuality(
   });
   findings.push(...overflowEval.findings);
 
+  // 7. Evaluate WCAG 2.1 AA accessibility, contrast, and visual hierarchy
+  const a11yEval = evaluateAccessibilityAndUx({
+    axeViolations: telemetry.axeViolations,
+    contrastSamples: telemetry.contrastSamples,
+    visualHierarchy: telemetry.visualHierarchy,
+  });
+  findings.push(...a11yEval.findings);
+
   const totalPenalty = findings.reduce(
     (sum, f) => sum + SEVERITY_PENALTY[f.severity],
     0
@@ -278,8 +393,8 @@ export async function evaluateVisualQuality(
     findings.every((f) => f.severity !== 'critical' && f.severity !== 'major') && score >= 85;
 
   const summary = passed
-    ? `Visual QA passed (${score}/100, CLS ${clsEval.clsScore.toFixed(3)}) for persona "${telemetry.persona}" on ${telemetry.route} (${overflowEval.viewportProfile.width}x${overflowEval.viewportProfile.height}).`
-    : `Visual QA detected ${findings.length} visual regression(s) (${score}/100, CLS ${clsEval.clsScore.toFixed(3)}) for persona "${telemetry.persona}" on ${telemetry.route} (${overflowEval.viewportProfile.width}x${overflowEval.viewportProfile.height}).`;
+    ? `Visual QA passed (${score}/100, CLS ${clsEval.clsScore.toFixed(3)}, A11y ${a11yEval.summary.accessibilityScore}/100) for persona "${telemetry.persona}" on ${telemetry.route} (${overflowEval.viewportProfile.width}x${overflowEval.viewportProfile.height}).`
+    : `Visual QA detected ${findings.length} visual regression(s) (${score}/100, CLS ${clsEval.clsScore.toFixed(3)}, A11y ${a11yEval.summary.accessibilityScore}/100) for persona "${telemetry.persona}" on ${telemetry.route} (${overflowEval.viewportProfile.width}x${overflowEval.viewportProfile.height}).`;
 
   return {
     passed,
@@ -301,6 +416,7 @@ export async function evaluateVisualQuality(
       height: telemetry.viewport.height,
     },
     responsive: overflowEval.summary,
+    accessibility: a11yEval.summary,
     evaluatedAt: new Date().toISOString(),
   };
 }

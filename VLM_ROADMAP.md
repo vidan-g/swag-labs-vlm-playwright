@@ -17,7 +17,7 @@ This repository showcases an incremental, production-grade **TypeScript + Playwr
   - Add bounding-box overlap and Cumulative Layout Shift (CLS) scoring to the VLM evaluator.
 - [x] **Day 4 — Multi-Viewport Responsive VLM Matrix (Mobile, Tablet, Desktop)**
   - Add viewport-aware VLM prompt rubrics and responsive overflow detection across `375x812` (iPhone), `768x1024` (iPad), and `1440x900` (Desktop).
-- [ ] **Day 5 — Axe-Core Accessibility + Multimodal VLM UX Audit**
+- [x] **Day 5 — Axe-Core Accessibility + Multimodal VLM UX Audit**
   - Combine WCAG 2.1 AA accessibility rules (`@axe-core/playwright`) with VLM visual contrast and hierarchy inspection.
 - [ ] **Day 6 — HTML Visual QA Dashboard & CLI Report Exporter**
   - Add `vlm-qa export-html` to generate a standalone interactive HTML Visual QA & Accessibility report with severity badges and persona comparison matrices.

@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { evaluateAccessibilityAndUx } from './accessibilityAudit.js';
 import { parseViewportArg } from './responsiveMatrix.js';
 import { SwagLabsPersona, VlmProvider } from './types.js';
 import {
@@ -72,11 +73,49 @@ async function runCli(): Promise<void> {
     return;
   }
 
+  if (command === 'a11y') {
+    const personaArg = getArgValue(args, '--persona=');
+    const routeArg = getArgValue(args, '--route=') ?? '/inventory.html';
+    const viewportProfile = parseViewportArg(getArgValue(args, '--viewport='));
+    const personas =
+      personaArg && personaArg !== 'all'
+        ? [personaArg as SwagLabsPersona]
+        : ALL_PERSONAS;
+
+    const audits = personas.map((persona) => {
+      const telemetry = buildPersonaTelemetry(persona, routeArg, {
+        width: viewportProfile.width,
+        height: viewportProfile.height,
+      });
+      const evaluation = evaluateAccessibilityAndUx({
+        axeViolations: telemetry.axeViolations,
+        contrastSamples: telemetry.contrastSamples,
+        visualHierarchy: telemetry.visualHierarchy,
+      });
+      return {
+        persona,
+        route: routeArg,
+        viewport: {
+          profile: viewportProfile.name,
+          width: viewportProfile.width,
+          height: viewportProfile.height,
+        },
+        ...evaluation,
+      };
+    });
+
+    console.log(
+      JSON.stringify(audits.length === 1 ? audits[0] : audits, null, 2)
+    );
+    return;
+  }
+
   if (command === 'report') {
     const outArg =
       getArgValue(args, '--out=') ?? 'reports/vlm-audit-report.json';
     const results = [];
     const responsiveMatrix = [];
+    const accessibilityAudits = [];
 
     for (const persona of ALL_PERSONAS) {
       const telemetry = buildPersonaTelemetry(persona);
@@ -87,6 +126,15 @@ async function runCli(): Promise<void> {
           provider: 'heuristic-ci',
         })
       );
+      accessibilityAudits.push({
+        persona,
+        route: telemetry.route,
+        ...evaluateAccessibilityAndUx({
+          axeViolations: telemetry.axeViolations,
+          contrastSamples: telemetry.contrastSamples,
+          visualHierarchy: telemetry.visualHierarchy,
+        }),
+      });
     }
 
     const reportPath = path.resolve(process.cwd(), outArg);
@@ -96,9 +144,11 @@ async function runCli(): Promise<void> {
       JSON.stringify(
         {
           generatedAt: new Date().toISOString(),
+          wcagStandard: 'WCAG2.1AA',
           totalPersonasEvaluated: results.length,
           results,
           responsiveMatrix,
+          accessibilityAudits,
         },
         null,
         2
@@ -117,7 +167,7 @@ async function runCli(): Promise<void> {
   }
 
   console.error(
-    `Unknown command "${command}". Available commands: inspect, matrix, report, roadmap`
+    `Unknown command "${command}". Available commands: inspect, matrix, a11y, report, roadmap`
   );
   process.exitCode = 1;
 }

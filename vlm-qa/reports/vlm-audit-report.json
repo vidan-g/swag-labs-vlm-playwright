@@ -1,5 +1,6 @@
 {
-  "generatedAt": "2026-12-03T08:42:28.765Z",
+  "generatedAt": "2026-12-05T08:36:54.946Z",
+  "wcagStandard": "WCAG2.1AA",
   "totalPersonasEvaluated": 3,
   "results": [
     {
@@ -8,7 +9,7 @@
       "provider": "heuristic-ci",
       "persona": "standard_user",
       "route": "/inventory.html",
-      "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (1440x900).",
+      "summary": "Visual QA passed (100/100, CLS 0.000, A11y 100/100) for persona \"standard_user\" on /inventory.html (1440x900).",
       "findings": [],
       "cls": {
         "score": 0,
@@ -27,7 +28,18 @@
         "horizontalOverflowPx": 0,
         "overflowingElementCount": 0
       },
-      "evaluatedAt": "2026-12-03T08:42:28.763Z"
+      "accessibility": {
+        "wcagLevel": "WCAG2.1AA",
+        "totalViolations": 0,
+        "criticalCount": 0,
+        "seriousCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0,
+        "contrastFailures": 0,
+        "hierarchyIssues": 0,
+        "accessibilityScore": 100
+      },
+      "evaluatedAt": "2026-12-05T08:36:54.943Z"
     },
     {
       "passed": false,
@@ -35,7 +47,7 @@
       "provider": "heuristic-ci",
       "persona": "problem_user",
       "route": "/inventory.html",
-      "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (1440x900).",
+      "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000, A11y 100/100) for persona \"problem_user\" on /inventory.html (1440x900).",
       "findings": [
         {
           "id": "VLM-IMG-404-1",
@@ -71,7 +83,18 @@
         "horizontalOverflowPx": 0,
         "overflowingElementCount": 0
       },
-      "evaluatedAt": "2026-12-03T08:42:28.763Z"
+      "accessibility": {
+        "wcagLevel": "WCAG2.1AA",
+        "totalViolations": 0,
+        "criticalCount": 0,
+        "seriousCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0,
+        "contrastFailures": 0,
+        "hierarchyIssues": 0,
+        "accessibilityScore": 100
+      },
+      "evaluatedAt": "2026-12-05T08:36:54.944Z"
     },
     {
       "passed": false,
@@ -79,7 +102,7 @@
       "provider": "heuristic-ci",
       "persona": "visual_user",
       "route": "/inventory.html",
-      "summary": "Visual QA detected 5 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (1440x900).",
+      "summary": "Visual QA detected 11 visual regression(s) (0/100, CLS 0.144, A11y 13/100) for persona \"visual_user\" on /inventory.html (1440x900).",
       "findings": [
         {
           "id": "VLM-IMG-404-1",
@@ -120,6 +143,54 @@
           "description": "Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).",
           "selectorHint": ".inventory_list",
           "confidence": 0.96
+        },
+        {
+          "id": "AXE-COLOR-CONTRAST-1",
+          "severity": "major",
+          "category": "contrast",
+          "description": "WCAG [color-contrast] (serious, 1 node): Elements must meet minimum color contrast ratio thresholds.",
+          "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+          "confidence": 0.99
+        },
+        {
+          "id": "VLM-A11Y-CONTRAST-1",
+          "severity": "critical",
+          "category": "contrast",
+          "description": "Insufficient WCAG 2.1 AA color contrast on \"Backpack price tag\" (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum.",
+          "selectorHint": ".inventory_item_price",
+          "confidence": 0.99
+        },
+        {
+          "id": "VLM-A11Y-LANDMARK-MAIN",
+          "severity": "major",
+          "category": "accessibility",
+          "description": "Page is missing a semantic <main> landmark region for primary content.",
+          "selectorHint": "main, [role=\"main\"]",
+          "confidence": 0.96
+        },
+        {
+          "id": "VLM-UX-HEADING-SKIP-1",
+          "severity": "minor",
+          "category": "visual-hierarchy",
+          "description": "Heading hierarchy skips level(s) from <h1> to <h3>.",
+          "selectorHint": "h3",
+          "confidence": 0.93
+        },
+        {
+          "id": "VLM-UX-TYPE-SCALE-H1",
+          "severity": "major",
+          "category": "visual-hierarchy",
+          "description": "Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.",
+          "selectorHint": "h1",
+          "confidence": 0.94
+        },
+        {
+          "id": "VLM-UX-TYPE-SCALE-CTA",
+          "severity": "minor",
+          "category": "visual-hierarchy",
+          "description": "Primary CTA text (12px) is smaller than body copy (14px).",
+          "selectorHint": ".btn_primary, .btn_action",
+          "confidence": 0.9
         }
       ],
       "cls": {
@@ -139,7 +210,18 @@
         "horizontalOverflowPx": 0,
         "overflowingElementCount": 0
       },
-      "evaluatedAt": "2026-12-03T08:42:28.764Z"
+      "accessibility": {
+        "wcagLevel": "WCAG2.1AA",
+        "totalViolations": 1,
+        "criticalCount": 0,
+        "seriousCount": 1,
+        "moderateCount": 0,
+        "minorCount": 0,
+        "contrastFailures": 1,
+        "hierarchyIssues": 4,
+        "accessibilityScore": 13
+      },
+      "evaluatedAt": "2026-12-05T08:36:54.945Z"
     }
   ],
   "responsiveMatrix": [
@@ -166,7 +248,7 @@
             "provider": "heuristic-ci",
             "persona": "standard_user",
             "route": "/inventory.html",
-            "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (375x812).",
+            "summary": "Visual QA passed (100/100, CLS 0.000, A11y 100/100) for persona \"standard_user\" on /inventory.html (375x812).",
             "findings": [],
             "cls": {
               "score": 0,
@@ -185,7 +267,18 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 0,
+              "criticalCount": 0,
+              "seriousCount": 0,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 0,
+              "hierarchyIssues": 0,
+              "accessibilityScore": 100
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.944Z"
           }
         },
         {
@@ -202,7 +295,7 @@
             "provider": "heuristic-ci",
             "persona": "standard_user",
             "route": "/inventory.html",
-            "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (768x1024).",
+            "summary": "Visual QA passed (100/100, CLS 0.000, A11y 100/100) for persona \"standard_user\" on /inventory.html (768x1024).",
             "findings": [],
             "cls": {
               "score": 0,
@@ -221,7 +314,18 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 0,
+              "criticalCount": 0,
+              "seriousCount": 0,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 0,
+              "hierarchyIssues": 0,
+              "accessibilityScore": 100
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.944Z"
           }
         },
         {
@@ -238,7 +342,7 @@
             "provider": "heuristic-ci",
             "persona": "standard_user",
             "route": "/inventory.html",
-            "summary": "Visual QA passed (100/100, CLS 0.000) for persona \"standard_user\" on /inventory.html (1440x900).",
+            "summary": "Visual QA passed (100/100, CLS 0.000, A11y 100/100) for persona \"standard_user\" on /inventory.html (1440x900).",
             "findings": [],
             "cls": {
               "score": 0,
@@ -257,11 +361,22 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 0,
+              "criticalCount": 0,
+              "seriousCount": 0,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 0,
+              "hierarchyIssues": 0,
+              "accessibilityScore": 100
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.944Z"
           }
         }
       ],
-      "evaluatedAt": "2026-12-03T08:42:28.763Z"
+      "evaluatedAt": "2026-12-05T08:36:54.944Z"
     },
     {
       "persona": "problem_user",
@@ -290,7 +405,7 @@
             "provider": "heuristic-ci",
             "persona": "problem_user",
             "route": "/inventory.html",
-            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (375x812).",
+            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000, A11y 100/100) for persona \"problem_user\" on /inventory.html (375x812).",
             "findings": [
               {
                 "id": "VLM-IMG-404-1",
@@ -326,7 +441,18 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 0,
+              "criticalCount": 0,
+              "seriousCount": 0,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 0,
+              "hierarchyIssues": 0,
+              "accessibilityScore": 100
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.944Z"
           }
         },
         {
@@ -343,7 +469,7 @@
             "provider": "heuristic-ci",
             "persona": "problem_user",
             "route": "/inventory.html",
-            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (768x1024).",
+            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000, A11y 100/100) for persona \"problem_user\" on /inventory.html (768x1024).",
             "findings": [
               {
                 "id": "VLM-IMG-404-1",
@@ -379,7 +505,18 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 0,
+              "criticalCount": 0,
+              "seriousCount": 0,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 0,
+              "hierarchyIssues": 0,
+              "accessibilityScore": 100
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.944Z"
           }
         },
         {
@@ -396,7 +533,7 @@
             "provider": "heuristic-ci",
             "persona": "problem_user",
             "route": "/inventory.html",
-            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000) for persona \"problem_user\" on /inventory.html (1440x900).",
+            "summary": "Visual QA detected 2 visual regression(s) (30/100, CLS 0.000, A11y 100/100) for persona \"problem_user\" on /inventory.html (1440x900).",
             "findings": [
               {
                 "id": "VLM-IMG-404-1",
@@ -432,11 +569,22 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.763Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 0,
+              "criticalCount": 0,
+              "seriousCount": 0,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 0,
+              "hierarchyIssues": 0,
+              "accessibilityScore": 100
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.944Z"
           }
         }
       ],
-      "evaluatedAt": "2026-12-03T08:42:28.763Z"
+      "evaluatedAt": "2026-12-05T08:36:54.944Z"
     },
     {
       "persona": "visual_user",
@@ -465,7 +613,7 @@
             "provider": "heuristic-ci",
             "persona": "visual_user",
             "route": "/inventory.html",
-            "summary": "Visual QA detected 7 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (375x812).",
+            "summary": "Visual QA detected 13 visual regression(s) (0/100, CLS 0.144, A11y 13/100) for persona \"visual_user\" on /inventory.html (375x812).",
             "findings": [
               {
                 "id": "VLM-IMG-404-1",
@@ -522,6 +670,54 @@
                 "description": "Element \"Backpack Add to Cart CTA\" overflows the Mobile (iPhone) (375x812) right boundary by 34px.",
                 "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
                 "confidence": 0.96
+              },
+              {
+                "id": "AXE-COLOR-CONTRAST-1",
+                "severity": "major",
+                "category": "contrast",
+                "description": "WCAG [color-contrast] (serious, 1 node): Elements must meet minimum color contrast ratio thresholds.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.99
+              },
+              {
+                "id": "VLM-A11Y-CONTRAST-1",
+                "severity": "critical",
+                "category": "contrast",
+                "description": "Insufficient WCAG 2.1 AA color contrast on \"Backpack price tag\" (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum.",
+                "selectorHint": ".inventory_item_price",
+                "confidence": 0.99
+              },
+              {
+                "id": "VLM-A11Y-LANDMARK-MAIN",
+                "severity": "major",
+                "category": "accessibility",
+                "description": "Page is missing a semantic <main> landmark region for primary content.",
+                "selectorHint": "main, [role=\"main\"]",
+                "confidence": 0.96
+              },
+              {
+                "id": "VLM-UX-HEADING-SKIP-1",
+                "severity": "minor",
+                "category": "visual-hierarchy",
+                "description": "Heading hierarchy skips level(s) from <h1> to <h3>.",
+                "selectorHint": "h3",
+                "confidence": 0.93
+              },
+              {
+                "id": "VLM-UX-TYPE-SCALE-H1",
+                "severity": "major",
+                "category": "visual-hierarchy",
+                "description": "Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.",
+                "selectorHint": "h1",
+                "confidence": 0.94
+              },
+              {
+                "id": "VLM-UX-TYPE-SCALE-CTA",
+                "severity": "minor",
+                "category": "visual-hierarchy",
+                "description": "Primary CTA text (12px) is smaller than body copy (14px).",
+                "selectorHint": ".btn_primary, .btn_action",
+                "confidence": 0.9
               }
             ],
             "cls": {
@@ -541,7 +737,18 @@
               "horizontalOverflowPx": 44,
               "overflowingElementCount": 1
             },
-            "evaluatedAt": "2026-12-03T08:42:28.764Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 1,
+              "criticalCount": 0,
+              "seriousCount": 1,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 1,
+              "hierarchyIssues": 4,
+              "accessibilityScore": 13
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.945Z"
           }
         },
         {
@@ -558,7 +765,7 @@
             "provider": "heuristic-ci",
             "persona": "visual_user",
             "route": "/inventory.html",
-            "summary": "Visual QA detected 7 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (768x1024).",
+            "summary": "Visual QA detected 13 visual regression(s) (0/100, CLS 0.144, A11y 13/100) for persona \"visual_user\" on /inventory.html (768x1024).",
             "findings": [
               {
                 "id": "VLM-IMG-404-1",
@@ -615,6 +822,54 @@
                 "description": "Element \"Backpack Add to Cart CTA\" overflows the Tablet (iPad) (768x1024) right boundary by 34px.",
                 "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
                 "confidence": 0.96
+              },
+              {
+                "id": "AXE-COLOR-CONTRAST-1",
+                "severity": "major",
+                "category": "contrast",
+                "description": "WCAG [color-contrast] (serious, 1 node): Elements must meet minimum color contrast ratio thresholds.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.99
+              },
+              {
+                "id": "VLM-A11Y-CONTRAST-1",
+                "severity": "critical",
+                "category": "contrast",
+                "description": "Insufficient WCAG 2.1 AA color contrast on \"Backpack price tag\" (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum.",
+                "selectorHint": ".inventory_item_price",
+                "confidence": 0.99
+              },
+              {
+                "id": "VLM-A11Y-LANDMARK-MAIN",
+                "severity": "major",
+                "category": "accessibility",
+                "description": "Page is missing a semantic <main> landmark region for primary content.",
+                "selectorHint": "main, [role=\"main\"]",
+                "confidence": 0.96
+              },
+              {
+                "id": "VLM-UX-HEADING-SKIP-1",
+                "severity": "minor",
+                "category": "visual-hierarchy",
+                "description": "Heading hierarchy skips level(s) from <h1> to <h3>.",
+                "selectorHint": "h3",
+                "confidence": 0.93
+              },
+              {
+                "id": "VLM-UX-TYPE-SCALE-H1",
+                "severity": "major",
+                "category": "visual-hierarchy",
+                "description": "Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.",
+                "selectorHint": "h1",
+                "confidence": 0.94
+              },
+              {
+                "id": "VLM-UX-TYPE-SCALE-CTA",
+                "severity": "minor",
+                "category": "visual-hierarchy",
+                "description": "Primary CTA text (12px) is smaller than body copy (14px).",
+                "selectorHint": ".btn_primary, .btn_action",
+                "confidence": 0.9
               }
             ],
             "cls": {
@@ -634,7 +889,18 @@
               "horizontalOverflowPx": 44,
               "overflowingElementCount": 1
             },
-            "evaluatedAt": "2026-12-03T08:42:28.764Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 1,
+              "criticalCount": 0,
+              "seriousCount": 1,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 1,
+              "hierarchyIssues": 4,
+              "accessibilityScore": 13
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.945Z"
           }
         },
         {
@@ -651,7 +917,7 @@
             "provider": "heuristic-ci",
             "persona": "visual_user",
             "route": "/inventory.html",
-            "summary": "Visual QA detected 5 visual regression(s) (0/100, CLS 0.144) for persona \"visual_user\" on /inventory.html (1440x900).",
+            "summary": "Visual QA detected 11 visual regression(s) (0/100, CLS 0.144, A11y 13/100) for persona \"visual_user\" on /inventory.html (1440x900).",
             "findings": [
               {
                 "id": "VLM-IMG-404-1",
@@ -692,6 +958,54 @@
                 "description": "Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).",
                 "selectorHint": ".inventory_list",
                 "confidence": 0.96
+              },
+              {
+                "id": "AXE-COLOR-CONTRAST-1",
+                "severity": "major",
+                "category": "contrast",
+                "description": "WCAG [color-contrast] (serious, 1 node): Elements must meet minimum color contrast ratio thresholds.",
+                "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+                "confidence": 0.99
+              },
+              {
+                "id": "VLM-A11Y-CONTRAST-1",
+                "severity": "critical",
+                "category": "contrast",
+                "description": "Insufficient WCAG 2.1 AA color contrast on \"Backpack price tag\" (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum.",
+                "selectorHint": ".inventory_item_price",
+                "confidence": 0.99
+              },
+              {
+                "id": "VLM-A11Y-LANDMARK-MAIN",
+                "severity": "major",
+                "category": "accessibility",
+                "description": "Page is missing a semantic <main> landmark region for primary content.",
+                "selectorHint": "main, [role=\"main\"]",
+                "confidence": 0.96
+              },
+              {
+                "id": "VLM-UX-HEADING-SKIP-1",
+                "severity": "minor",
+                "category": "visual-hierarchy",
+                "description": "Heading hierarchy skips level(s) from <h1> to <h3>.",
+                "selectorHint": "h3",
+                "confidence": 0.93
+              },
+              {
+                "id": "VLM-UX-TYPE-SCALE-H1",
+                "severity": "major",
+                "category": "visual-hierarchy",
+                "description": "Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.",
+                "selectorHint": "h1",
+                "confidence": 0.94
+              },
+              {
+                "id": "VLM-UX-TYPE-SCALE-CTA",
+                "severity": "minor",
+                "category": "visual-hierarchy",
+                "description": "Primary CTA text (12px) is smaller than body copy (14px).",
+                "selectorHint": ".btn_primary, .btn_action",
+                "confidence": 0.9
               }
             ],
             "cls": {
@@ -711,11 +1025,190 @@
               "horizontalOverflowPx": 0,
               "overflowingElementCount": 0
             },
-            "evaluatedAt": "2026-12-03T08:42:28.764Z"
+            "accessibility": {
+              "wcagLevel": "WCAG2.1AA",
+              "totalViolations": 1,
+              "criticalCount": 0,
+              "seriousCount": 1,
+              "moderateCount": 0,
+              "minorCount": 0,
+              "contrastFailures": 1,
+              "hierarchyIssues": 4,
+              "accessibilityScore": 13
+            },
+            "evaluatedAt": "2026-12-05T08:36:54.945Z"
           }
         }
       ],
-      "evaluatedAt": "2026-12-03T08:42:28.764Z"
+      "evaluatedAt": "2026-12-05T08:36:54.945Z"
+    }
+  ],
+  "accessibilityAudits": [
+    {
+      "persona": "standard_user",
+      "route": "/inventory.html",
+      "summary": {
+        "wcagLevel": "WCAG2.1AA",
+        "totalViolations": 0,
+        "criticalCount": 0,
+        "seriousCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0,
+        "contrastFailures": 0,
+        "hierarchyIssues": 0,
+        "accessibilityScore": 100
+      },
+      "contrastResults": [
+        {
+          "selector": ".inventory_item_name",
+          "label": "Product Title",
+          "foregroundHex": "#18583a",
+          "backgroundHex": "#ffffff",
+          "fontSizePx": 16,
+          "isLargeText": false,
+          "ratio": 8.41,
+          "minRequiredRatio": 4.5,
+          "passed": true
+        },
+        {
+          "selector": ".inventory_item_price",
+          "label": "Product Price",
+          "foregroundHex": "#132322",
+          "backgroundHex": "#ffffff",
+          "fontSizePx": 16,
+          "isLargeText": false,
+          "ratio": 16.26,
+          "minRequiredRatio": 4.5,
+          "passed": true
+        },
+        {
+          "selector": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+          "label": "Add to Cart CTA",
+          "foregroundHex": "#132322",
+          "backgroundHex": "#3ddc91",
+          "fontSizePx": 16,
+          "isLargeText": false,
+          "ratio": 9.17,
+          "minRequiredRatio": 4.5,
+          "passed": true
+        }
+      ],
+      "hierarchyIssues": [],
+      "findings": []
+    },
+    {
+      "persona": "problem_user",
+      "route": "/inventory.html",
+      "summary": {
+        "wcagLevel": "WCAG2.1AA",
+        "totalViolations": 0,
+        "criticalCount": 0,
+        "seriousCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0,
+        "contrastFailures": 0,
+        "hierarchyIssues": 0,
+        "accessibilityScore": 100
+      },
+      "contrastResults": [
+        {
+          "selector": ".inventory_item_name",
+          "label": "Product Title",
+          "foregroundHex": "#18583a",
+          "backgroundHex": "#ffffff",
+          "fontSizePx": 16,
+          "isLargeText": false,
+          "ratio": 8.41,
+          "minRequiredRatio": 4.5,
+          "passed": true
+        }
+      ],
+      "hierarchyIssues": [],
+      "findings": []
+    },
+    {
+      "persona": "visual_user",
+      "route": "/inventory.html",
+      "summary": {
+        "wcagLevel": "WCAG2.1AA",
+        "totalViolations": 1,
+        "criticalCount": 0,
+        "seriousCount": 1,
+        "moderateCount": 0,
+        "minorCount": 0,
+        "contrastFailures": 1,
+        "hierarchyIssues": 4,
+        "accessibilityScore": 13
+      },
+      "contrastResults": [
+        {
+          "selector": ".inventory_item_price",
+          "label": "Backpack price tag",
+          "foregroundHex": "#9aa3ab",
+          "backgroundHex": "#ffffff",
+          "fontSizePx": 14,
+          "isLargeText": false,
+          "ratio": 2.56,
+          "minRequiredRatio": 4.5,
+          "passed": false
+        }
+      ],
+      "hierarchyIssues": [
+        "Page is missing a semantic <main> landmark region for primary content.",
+        "Heading hierarchy skips level(s) from <h1> to <h3>.",
+        "Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.",
+        "Primary CTA text (12px) is smaller than body copy (14px)."
+      ],
+      "findings": [
+        {
+          "id": "AXE-COLOR-CONTRAST-1",
+          "severity": "major",
+          "category": "contrast",
+          "description": "WCAG [color-contrast] (serious, 1 node): Elements must meet minimum color contrast ratio thresholds.",
+          "selectorHint": "[data-test=\"add-to-cart-sauce-labs-backpack\"]",
+          "confidence": 0.99
+        },
+        {
+          "id": "VLM-A11Y-CONTRAST-1",
+          "severity": "critical",
+          "category": "contrast",
+          "description": "Insufficient WCAG 2.1 AA color contrast on \"Backpack price tag\" (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum.",
+          "selectorHint": ".inventory_item_price",
+          "confidence": 0.99
+        },
+        {
+          "id": "VLM-A11Y-LANDMARK-MAIN",
+          "severity": "major",
+          "category": "accessibility",
+          "description": "Page is missing a semantic <main> landmark region for primary content.",
+          "selectorHint": "main, [role=\"main\"]",
+          "confidence": 0.96
+        },
+        {
+          "id": "VLM-UX-HEADING-SKIP-1",
+          "severity": "minor",
+          "category": "visual-hierarchy",
+          "description": "Heading hierarchy skips level(s) from <h1> to <h3>.",
+          "selectorHint": "h3",
+          "confidence": 0.93
+        },
+        {
+          "id": "VLM-UX-TYPE-SCALE-H1",
+          "severity": "major",
+          "category": "visual-hierarchy",
+          "description": "Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.",
+          "selectorHint": "h1",
+          "confidence": 0.94
+        },
+        {
+          "id": "VLM-UX-TYPE-SCALE-CTA",
+          "severity": "minor",
+          "category": "visual-hierarchy",
+          "description": "Primary CTA text (12px) is smaller than body copy (14px).",
+          "selectorHint": ".btn_primary, .btn_action",
+          "confidence": 0.9
+        }
+      ]
     }
   ]
 }
