@@ -67,6 +67,7 @@
     margin-bottom: 24px;
   }
   .table-wrap { overflow-x: auto; }
+  .table-wrap:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; border-radius: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
   thead th { background: var(--surface-muted); font-weight: 700; color: var(--text); white-space: nowrap; }
@@ -193,7 +194,7 @@
     <div class="container header-inner">
       <div>
         <h1>Swag Labs VLM Visual QA &amp; Accessibility Dashboard</h1>
-        <div class="subtitle">Generated 2026-12-10T16:09:37.821Z · Provider: heuristic-ci</div>
+        <div class="subtitle">Generated 2026-12-10T16:10:32.292Z · Provider: heuristic-ci</div>
       </div>
       <div class="header-badges">
         <span class="badge badge-neutral">WCAG2.1AA</span>
@@ -237,7 +238,7 @@
 
     <section class="panel" aria-label="Persona Comparison Matrix">
       <h2>Persona Comparison Matrix</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Persona comparison matrix">
         <table>
           <thead>
             <tr>
@@ -747,7 +748,7 @@
             <span class="badge badge-neutral">0 violation(s)</span>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Contrast breakdown for standard_user">
           <table class="sub-table">
             <thead>
               <tr>
@@ -819,7 +820,7 @@
             <span class="badge badge-neutral">0 violation(s)</span>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Contrast breakdown for problem_user">
           <table class="sub-table">
             <thead>
               <tr>
@@ -863,7 +864,7 @@
             <span class="badge badge-neutral">1 violation(s)</span>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Contrast breakdown for visual_user">
           <table class="sub-table">
             <thead>
               <tr>
