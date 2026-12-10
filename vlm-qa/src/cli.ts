@@ -1,6 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { evaluateAccessibilityAndUx } from './accessibilityAudit.js';
+import {
+  exportHtmlReportToFile,
+  generateAuditReportPayload,
+  loadAuditReportFromFile,
+} from './htmlReportExporter.js';
 import { parseViewportArg } from './responsiveMatrix.js';
 import { SwagLabsPersona, VlmProvider } from './types.js';
 import {
@@ -113,49 +118,50 @@ async function runCli(): Promise<void> {
   if (command === 'report') {
     const outArg =
       getArgValue(args, '--out=') ?? 'reports/vlm-audit-report.json';
-    const results = [];
-    const responsiveMatrix = [];
-    const accessibilityAudits = [];
-
-    for (const persona of ALL_PERSONAS) {
-      const telemetry = buildPersonaTelemetry(persona);
-      results.push(await evaluateVisualQuality({ telemetry }, 'heuristic-ci'));
-      responsiveMatrix.push(
-        await evaluateResponsiveMatrix({
-          persona,
-          provider: 'heuristic-ci',
-        })
-      );
-      accessibilityAudits.push({
-        persona,
-        route: telemetry.route,
-        ...evaluateAccessibilityAndUx({
-          axeViolations: telemetry.axeViolations,
-          contrastSamples: telemetry.contrastSamples,
-          visualHierarchy: telemetry.visualHierarchy,
-        }),
-      });
-    }
+    const payload = await generateAuditReportPayload({
+      personas: ALL_PERSONAS,
+      provider: 'heuristic-ci',
+    });
 
     const reportPath = path.resolve(process.cwd(), outArg);
     await fs.mkdir(path.dirname(reportPath), { recursive: true });
-    await fs.writeFile(
-      reportPath,
-      JSON.stringify(
-        {
-          generatedAt: new Date().toISOString(),
-          wcagStandard: 'WCAG2.1AA',
-          totalPersonasEvaluated: results.length,
-          results,
-          responsiveMatrix,
-          accessibilityAudits,
-        },
-        null,
-        2
-      ),
-      'utf8'
-    );
+    await fs.writeFile(reportPath, JSON.stringify(payload, null, 2), 'utf8');
     console.log(`Saved VLM Visual QA audit report to ${reportPath}`);
+    return;
+  }
+
+  if (command === 'export-html') {
+    const inputArg = getArgValue(args, '--input=');
+    const outArg =
+      getArgValue(args, '--out=') ?? 'reports/vlm-qa-dashboard.html';
+    const titleArg = getArgValue(args, '--title=');
+    const personaArg = getArgValue(args, '--persona=');
+    const providerArg =
+      (getArgValue(args, '--provider=') as VlmProvider | undefined) ??
+      'heuristic-ci';
+    const routeArg = getArgValue(args, '--route=') ?? '/inventory.html';
+
+    const personas =
+      personaArg && personaArg !== 'all'
+        ? [personaArg as SwagLabsPersona]
+        : ALL_PERSONAS;
+
+    const payload = inputArg
+      ? await loadAuditReportFromFile(inputArg)
+      : await generateAuditReportPayload({
+          personas,
+          route: routeArg,
+          provider: providerArg,
+        });
+
+    const { reportPath, summary } = await exportHtmlReportToFile(
+      payload,
+      outArg,
+      { title: titleArg }
+    );
+    console.log(
+      `Exported interactive HTML Visual QA dashboard to ${reportPath} (${summary.passedPersonas}/${summary.totalPersonas} personas passing, ${summary.severityCounts.total} findings)`
+    );
     return;
   }
 
@@ -167,7 +173,7 @@ async function runCli(): Promise<void> {
   }
 
   console.error(
-    `Unknown command "${command}". Available commands: inspect, matrix, a11y, report, roadmap`
+    `Unknown command "${command}". Available commands: inspect, matrix, a11y, report, export-html, roadmap`
   );
   process.exitCode = 1;
 }

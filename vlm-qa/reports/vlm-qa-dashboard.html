@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swag Labs VLM Visual QA &amp; Accessibility Dashboard</title>
+  <style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-muted: #f1f5f9;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  header.dashboard-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.65rem; }
+  h2 { margin: 0 0 14px; font-size: 1.25rem; }
+  h3 { margin: 0; font-size: 1.05rem; }
+  h4 { margin: 12px 0 6px; font-size: 0.92rem; color: var(--text-muted); }
+  .subtitle { color: var(--text-muted); font-size: 0.92rem; }
+  .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 20px 0 28px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .kpi-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-value { font-size: 1.75rem; font-weight: 700; margin: 6px 0 4px; }
+  .kpi-detail { font-size: 0.85rem; color: var(--text-muted); }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  thead th { background: var(--surface-muted); font-weight: 700; color: var(--text); white-space: nowrap; }
+  .persona-jump-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #1d4ed8;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .cell-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .cell-overflow { font-size: 0.78rem; font-weight: 600; color: #991b1b; margin-top: 2px; }
+  .cell-ok { font-size: 0.78rem; color: #065f46; margin-top: 2px; }
+  .cell-top { display: flex; align-items: center; gap: 6px; }
+  .score-value { font-weight: 700; }
+  .score-bar { width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .score-bar-fill { display: block; height: 100%; border-radius: 999px; }
+  .fill-good { background: #059669; }
+  .fill-warn { background: #d97706; }
+  .fill-bad { background: #dc2626; }
+  .severity-stack { display: flex; flex-wrap: wrap; gap: 4px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge-severity-critical, .badge-fail, .badge-cls-poor {
+    background: #fef2f2; color: #991b1b; border-color: #fecaca;
+  }
+  .badge-severity-major, .badge-cls-needs-improvement {
+    background: #fffbeb; color: #92400e; border-color: #fde68a;
+  }
+  .badge-severity-minor {
+    background: #eff6ff; color: #1e40af; border-color: #bfdbfe;
+  }
+  .badge-pass, .badge-cls-good {
+    background: #ecfdf5; color: #065f46; border-color: #a7f3d0;
+  }
+  .badge-neutral, .badge-persona, .badge-viewport {
+    background: #f1f5f9; color: #1e293b; border-color: #cbd5e1;
+  }
+  .filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--surface-muted);
+    border-radius: 8px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .filter-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-right: 2px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .filter-input, .filter-select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .findings-count { margin-left: auto; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); }
+  .findings-list { display: grid; gap: 12px; }
+  .finding-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--surface);
+  }
+  .finding-card[hidden] { display: none; }
+  .finding-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+  .finding-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .finding-meta { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+  .finding-description { margin: 10px 0 8px; font-size: 0.94rem; }
+  .finding-footer { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; color: var(--text-muted); }
+  code {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+  }
+  .a11y-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .a11y-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: var(--surface); }
+  .a11y-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+  .a11y-score-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .swatch-pair { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #94a3b8; }
+  .hierarchy-list { margin: 4px 0 0; padding-left: 18px; font-size: 0.86rem; color: #991b1b; }
+  .hierarchy-ok { margin: 4px 0 0; font-size: 0.86rem; color: #065f46; }
+  .empty-state, .empty-cell {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-muted);
+    background: var(--surface-muted);
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+  <header class="dashboard-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Swag Labs VLM Visual QA &amp; Accessibility Dashboard</h1>
+        <div class="subtitle">Generated 2026-12-10T16:09:37.821Z · Provider: heuristic-ci</div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-neutral">WCAG2.1AA</span>
+        <span class="badge badge-neutral">3 Persona(s) Evaluated</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Dashboard Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Personas Passing</div>
+        <div class="kpi-value">1 / 3</div>
+        <div class="kpi-detail">2 persona(s) with regressions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Visual Score</div>
+        <div class="kpi-value">43/100</div>
+        <div class="kpi-detail">Pass threshold: 85/100 (0 critical/major)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Accessibility</div>
+        <div class="kpi-value">71/100</div>
+        <div class="kpi-detail">WCAG2.1AA + Contrast + Hierarchy</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Findings</div>
+        <div class="kpi-value">13</div>
+        <div class="kpi-detail">
+          <span class="badge badge-severity-critical">4 critical</span>
+          <span class="badge badge-severity-major">7 major</span>
+          <span class="badge badge-severity-minor">2 minor</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Max Layout Shift (CLS)</div>
+        <div class="kpi-value">0.144</div>
+        <div class="kpi-detail">Web Vitals target &le; 0.100</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Persona Comparison Matrix">
+      <h2>Persona Comparison Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Persona</th>
+              <th scope="col">Status</th>
+              <th scope="col">Visual Score</th>
+              <th scope="col">Accessibility</th>
+              <th scope="col">CLS</th>
+              <th scope="col">Findings</th>
+              <th scope="col">Mobile (375×812)</th>
+              <th scope="col">Tablet (768×1024)</th>
+              <th scope="col">Desktop (1440×900)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-matrix-persona="standard_user">
+        <th scope="row" class="persona-cell">
+          <button type="button" class="persona-jump-btn" data-select-persona="standard_user">
+            standard_user
+          </button>
+          <div class="cell-meta">/inventory.html · heuristic-ci</div>
+        </th>
+        <td><span class="badge badge-pass">PASS</span></td>
+        <td>
+          <div class="score-value">100/100</div>
+          <div class="score-bar" aria-hidden="true"><span class="score-bar-fill fill-good" style="width:100%"></span></div>
+        </td>
+        <td>
+          <div class="score-value">100/100</div>
+          <div class="cell-meta">0 WCAG · 0 contrast · 0 hierarchy</div>
+        </td>
+        <td><span class="badge badge-cls-good">0.000 (good)</span></td>
+        <td>
+          <div class="severity-stack">
+            <span class="badge badge-severity-critical">0 critical</span>
+            <span class="badge badge-severity-major">0 major</span>
+            <span class="badge badge-severity-minor">0 minor</span>
+          </div>
+        </td>
+        <td class="matrix-cell cell-pass">
+    <div class="cell-top">
+      <span class="badge badge-pass">PASS</span>
+      <strong>100/100</strong>
+    </div>
+    <div class="cell-meta">375×812 · 0 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+        <td class="matrix-cell cell-pass">
+    <div class="cell-top">
+      <span class="badge badge-pass">PASS</span>
+      <strong>100/100</strong>
+    </div>
+    <div class="cell-meta">768×1024 · 0 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+        <td class="matrix-cell cell-pass">
+    <div class="cell-top">
+      <span class="badge badge-pass">PASS</span>
+      <strong>100/100</strong>
+    </div>
+    <div class="cell-meta">1440×900 · 0 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+      </tr>
+<tr data-matrix-persona="problem_user">
+        <th scope="row" class="persona-cell">
+          <button type="button" class="persona-jump-btn" data-select-persona="problem_user">
+            problem_user
+          </button>
+          <div class="cell-meta">/inventory.html · heuristic-ci</div>
+        </th>
+        <td><span class="badge badge-fail">FAIL</span></td>
+        <td>
+          <div class="score-value">30/100</div>
+          <div class="score-bar" aria-hidden="true"><span class="score-bar-fill fill-bad" style="width:30%"></span></div>
+        </td>
+        <td>
+          <div class="score-value">100/100</div>
+          <div class="cell-meta">0 WCAG · 0 contrast · 0 hierarchy</div>
+        </td>
+        <td><span class="badge badge-cls-good">0.000 (good)</span></td>
+        <td>
+          <div class="severity-stack">
+            <span class="badge badge-severity-critical">2 critical</span>
+            <span class="badge badge-severity-major">0 major</span>
+            <span class="badge badge-severity-minor">0 minor</span>
+          </div>
+        </td>
+        <td class="matrix-cell cell-fail">
+    <div class="cell-top">
+      <span class="badge badge-fail">FAIL</span>
+      <strong>30/100</strong>
+    </div>
+    <div class="cell-meta">375×812 · 2 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+        <td class="matrix-cell cell-fail">
+    <div class="cell-top">
+      <span class="badge badge-fail">FAIL</span>
+      <strong>30/100</strong>
+    </div>
+    <div class="cell-meta">768×1024 · 2 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+        <td class="matrix-cell cell-fail">
+    <div class="cell-top">
+      <span class="badge badge-fail">FAIL</span>
+      <strong>30/100</strong>
+    </div>
+    <div class="cell-meta">1440×900 · 2 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+      </tr>
+<tr data-matrix-persona="visual_user">
+        <th scope="row" class="persona-cell">
+          <button type="button" class="persona-jump-btn" data-select-persona="visual_user">
+            visual_user
+          </button>
+          <div class="cell-meta">/inventory.html · heuristic-ci</div>
+        </th>
+        <td><span class="badge badge-fail">FAIL</span></td>
+        <td>
+          <div class="score-value">0/100</div>
+          <div class="score-bar" aria-hidden="true"><span class="score-bar-fill fill-bad" style="width:0%"></span></div>
+        </td>
+        <td>
+          <div class="score-value">13/100</div>
+          <div class="cell-meta">1 WCAG · 1 contrast · 4 hierarchy</div>
+        </td>
+        <td><span class="badge badge-cls-needs-improvement">0.144 (needs-improvement)</span></td>
+        <td>
+          <div class="severity-stack">
+            <span class="badge badge-severity-critical">2 critical</span>
+            <span class="badge badge-severity-major">7 major</span>
+            <span class="badge badge-severity-minor">2 minor</span>
+          </div>
+        </td>
+        <td class="matrix-cell cell-fail">
+    <div class="cell-top">
+      <span class="badge badge-fail">FAIL</span>
+      <strong>0/100</strong>
+    </div>
+    <div class="cell-meta">375×812 · 13 finding(s)</div>
+    <div class="cell-overflow">+44px overflow</div>
+  </td>
+        <td class="matrix-cell cell-fail">
+    <div class="cell-top">
+      <span class="badge badge-fail">FAIL</span>
+      <strong>0/100</strong>
+    </div>
+    <div class="cell-meta">768×1024 · 13 finding(s)</div>
+    <div class="cell-overflow">+44px overflow</div>
+  </td>
+        <td class="matrix-cell cell-fail">
+    <div class="cell-top">
+      <span class="badge badge-fail">FAIL</span>
+      <strong>0/100</strong>
+    </div>
+    <div class="cell-meta">1440×900 · 11 finding(s)</div>
+    <div class="cell-ok">No overflow</div>
+  </td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="findings-explorer" aria-label="Visual QA & Accessibility Findings">
+      <h2>Visual QA &amp; Accessibility Findings</h2>
+      <div class="filters-bar">
+        <div class="filter-group" role="group" aria-label="Filter by persona">
+          <span class="filter-label">Persona:</span>
+          <button type="button" class="filter-btn" data-filter-persona="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter-persona="standard_user" aria-pressed="false">standard_user</button>
+<button type="button" class="filter-btn" data-filter-persona="problem_user" aria-pressed="false">problem_user</button>
+<button type="button" class="filter-btn" data-filter-persona="visual_user" aria-pressed="false">visual_user</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by severity">
+          <span class="filter-label">Severity:</span>
+          <button type="button" class="filter-btn" data-filter-severity="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter-severity="critical" aria-pressed="false">Critical</button>
+          <button type="button" class="filter-btn" data-filter-severity="major" aria-pressed="false">Major</button>
+          <button type="button" class="filter-btn" data-filter-severity="minor" aria-pressed="false">Minor</button>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="category-filter">Category:</label>
+          <select id="category-filter" class="filter-select">
+            <option value="all">All categories</option>
+            <option value="accessibility">accessibility</option>
+<option value="broken-image">broken-image</option>
+<option value="contrast">contrast</option>
+<option value="element-overlap">element-overlap</option>
+<option value="layout-misalignment">layout-misalignment</option>
+<option value="layout-shift">layout-shift</option>
+<option value="visual-hierarchy">visual-hierarchy</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="findings-search">Search:</label>
+          <input id="findings-search" class="filter-input" type="search" placeholder="Selector, ID, description..." />
+        </div>
+        <div id="findings-count" class="findings-count">Showing 13 of 13 findings</div>
+      </div>
+
+      <div class="findings-list">
+        <article
+        class="finding-card"
+        data-persona="problem_user"
+        data-severity="critical"
+        data-category="broken-image"
+        data-search="vlm-img-404-1 problem_user broken-image product card &quot;sauce labs backpack&quot; renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo. .inventory_item_img img[alt=&quot;sauce labs backpack&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-critical">CRITICAL</span>
+            <span class="badge badge-neutral">broken-image</span>
+            <span class="badge badge-persona">problem_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-IMG-404-1 · 98% confidence</span>
+        </div>
+        <p class="finding-description">Product card &quot;Sauce Labs Backpack&quot; renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.inventory_item_img img[alt=&quot;Sauce Labs Backpack&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="problem_user"
+        data-severity="critical"
+        data-category="broken-image"
+        data-search="vlm-img-404-2 problem_user broken-image product card &quot;sauce labs bike light&quot; renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo. .inventory_item_img img[alt=&quot;sauce labs bike light&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-critical">CRITICAL</span>
+            <span class="badge badge-neutral">broken-image</span>
+            <span class="badge badge-persona">problem_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-IMG-404-2 · 98% confidence</span>
+        </div>
+        <p class="finding-description">Product card &quot;Sauce Labs Bike Light&quot; renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.inventory_item_img img[alt=&quot;Sauce Labs Bike Light&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="critical"
+        data-category="broken-image"
+        data-search="vlm-img-404-1 visual_user broken-image product card &quot;sauce labs backpack&quot; renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo. .inventory_item_img img[alt=&quot;sauce labs backpack&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-critical">CRITICAL</span>
+            <span class="badge badge-neutral">broken-image</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-IMG-404-1 · 98% confidence</span>
+        </div>
+        <p class="finding-description">Product card &quot;Sauce Labs Backpack&quot; renders a fallback 404/dog placeholder image (/static/media/sl-404.168b1cce.jpg) instead of the actual product photo.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.inventory_item_img img[alt=&quot;Sauce Labs Backpack&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="layout-misalignment"
+        data-search="vlm-layout-cta-2 visual_user layout-misalignment cta button &quot;[data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]&quot; is shifted by 24px from baseline card grid alignment. [data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">layout-misalignment</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-LAYOUT-CTA-2 · 95% confidence</span>
+        </div>
+        <p class="finding-description">CTA button &quot;[data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]&quot; is shifted by 24px from baseline card grid alignment.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>[data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="element-overlap"
+        data-search="vlm-overlap-hdr-3 visual_user element-overlap shopping cart badge overlaps or shifts out of the primary header container. #shopping_cart_container"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">element-overlap</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-OVERLAP-HDR-3 · 92% confidence</span>
+        </div>
+        <p class="finding-description">Shopping cart badge overlaps or shifts out of the primary header container.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>#shopping_cart_container</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="element-overlap"
+        data-search="vlm-bbox-overlap-1 visual_user element-overlap bounding boxes for &quot;backpack price tag&quot; and &quot;backpack add to cart cta&quot; overlap by 24x22px (28% of smaller element). .inventory_item_price, [data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">element-overlap</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-BBOX-OVERLAP-1 · 97% confidence</span>
+        </div>
+        <p class="finding-description">Bounding boxes for &quot;Backpack price tag&quot; and &quot;Backpack Add to Cart CTA&quot; overlap by 24x22px (28% of smaller element).</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.inventory_item_price, [data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="layout-shift"
+        data-search="vlm-cls-warn visual_user layout-shift cumulative layout shift (cls) is 0.144, exceeding the good threshold (0.1). .inventory_list"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">layout-shift</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-CLS-WARN · 96% confidence</span>
+        </div>
+        <p class="finding-description">Cumulative Layout Shift (CLS) is 0.144, exceeding the good threshold (0.1).</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.inventory_list</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="contrast"
+        data-search="axe-color-contrast-1 visual_user contrast wcag [color-contrast] (serious, 1 node): elements must meet minimum color contrast ratio thresholds. [data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">contrast</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">AXE-COLOR-CONTRAST-1 · 99% confidence</span>
+        </div>
+        <p class="finding-description">WCAG [color-contrast] (serious, 1 node): Elements must meet minimum color contrast ratio thresholds.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>[data-test=&quot;add-to-cart-sauce-labs-backpack&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="critical"
+        data-category="contrast"
+        data-search="vlm-a11y-contrast-1 visual_user contrast insufficient wcag 2.1 aa color contrast on &quot;backpack price tag&quot; (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum. .inventory_item_price"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-critical">CRITICAL</span>
+            <span class="badge badge-neutral">contrast</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-A11Y-CONTRAST-1 · 99% confidence</span>
+        </div>
+        <p class="finding-description">Insufficient WCAG 2.1 AA color contrast on &quot;Backpack price tag&quot; (#9aa3ab on #ffffff): ratio 2.56:1 is below 4.5:1 minimum.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.inventory_item_price</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="accessibility"
+        data-search="vlm-a11y-landmark-main visual_user accessibility page is missing a semantic &lt;main&gt; landmark region for primary content. main, [role=&quot;main&quot;]"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">accessibility</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-A11Y-LANDMARK-MAIN · 96% confidence</span>
+        </div>
+        <p class="finding-description">Page is missing a semantic &lt;main&gt; landmark region for primary content.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>main, [role=&quot;main&quot;]</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="minor"
+        data-category="visual-hierarchy"
+        data-search="vlm-ux-heading-skip-1 visual_user visual-hierarchy heading hierarchy skips level(s) from &lt;h1&gt; to &lt;h3&gt;. h3"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-minor">MINOR</span>
+            <span class="badge badge-neutral">visual-hierarchy</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-UX-HEADING-SKIP-1 · 93% confidence</span>
+        </div>
+        <p class="finding-description">Heading hierarchy skips level(s) from &lt;h1&gt; to &lt;h3&gt;.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>h3</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="major"
+        data-category="visual-hierarchy"
+        data-search="vlm-ux-type-scale-h1 visual_user visual-hierarchy primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy. h1"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-major">MAJOR</span>
+            <span class="badge badge-neutral">visual-hierarchy</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-UX-TYPE-SCALE-H1 · 94% confidence</span>
+        </div>
+        <p class="finding-description">Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>h1</code></span>
+        </div>
+      </article>
+<article
+        class="finding-card"
+        data-persona="visual_user"
+        data-severity="minor"
+        data-category="visual-hierarchy"
+        data-search="vlm-ux-type-scale-cta visual_user visual-hierarchy primary cta text (12px) is smaller than body copy (14px). .btn_primary, .btn_action"
+      >
+        <div class="finding-header">
+          <div class="finding-badges">
+            <span class="badge badge-severity-minor">MINOR</span>
+            <span class="badge badge-neutral">visual-hierarchy</span>
+            <span class="badge badge-persona">visual_user</span>
+            <span class="badge badge-viewport">desktop (1440×900)</span>
+          </div>
+          <span class="finding-meta">VLM-UX-TYPE-SCALE-CTA · 90% confidence</span>
+        </div>
+        <p class="finding-description">Primary CTA text (12px) is smaller than body copy (14px).</p>
+        <div class="finding-footer">
+          <span class="finding-route">Route: <code>/inventory.html</code></span>
+          <span class="finding-selector">Selector: <code>.btn_primary, .btn_action</code></span>
+        </div>
+      </article>
+      </div>
+      <div id="findings-empty-filter" class="empty-state" hidden>No findings match the active filters.</div>
+    </section>
+
+    <section class="panel" aria-label="WCAG 2.1 AA Accessibility & Contrast Breakdown">
+      <h2>WCAG 2.1 AA Accessibility &amp; Contrast Breakdown</h2>
+      <div class="a11y-grid">
+        <section class="a11y-card" aria-label="Accessibility audit for standard_user">
+        <div class="a11y-card-header">
+          <div>
+            <h3>standard_user</h3>
+            <div class="cell-meta">/inventory.html · WCAG2.1AA</div>
+          </div>
+          <div class="a11y-score-group">
+            <span class="badge badge-pass">A11y Score: 100/100</span>
+            <span class="badge badge-neutral">0 violation(s)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="sub-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Color Pair</th>
+                <th scope="col">Contrast Ratio</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                  <td><code>Product Title</code></td>
+                  <td>
+                    <span class="swatch-pair">
+                      <span class="swatch" style="background:#18583a" aria-hidden="true"></span>
+                      <code>#18583a</code>
+                      on
+                      <span class="swatch" style="background:#ffffff" aria-hidden="true"></span>
+                      <code>#ffffff</code>
+                    </span>
+                  </td>
+                  <td>8.41:1 (min 4.5:1)</td>
+                  <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+<tr>
+                  <td><code>Product Price</code></td>
+                  <td>
+                    <span class="swatch-pair">
+                      <span class="swatch" style="background:#132322" aria-hidden="true"></span>
+                      <code>#132322</code>
+                      on
+                      <span class="swatch" style="background:#ffffff" aria-hidden="true"></span>
+                      <code>#ffffff</code>
+                    </span>
+                  </td>
+                  <td>16.26:1 (min 4.5:1)</td>
+                  <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+<tr>
+                  <td><code>Add to Cart CTA</code></td>
+                  <td>
+                    <span class="swatch-pair">
+                      <span class="swatch" style="background:#132322" aria-hidden="true"></span>
+                      <code>#132322</code>
+                      on
+                      <span class="swatch" style="background:#3ddc91" aria-hidden="true"></span>
+                      <code>#3ddc91</code>
+                    </span>
+                  </td>
+                  <td>9.17:1 (min 4.5:1)</td>
+                  <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hierarchy-block">
+          <h4>Visual Hierarchy &amp; Landmarks</h4>
+          <p class="hierarchy-ok">Heading hierarchy and landmark structure passed all checks.</p>
+        </div>
+      </section>
+<section class="a11y-card" aria-label="Accessibility audit for problem_user">
+        <div class="a11y-card-header">
+          <div>
+            <h3>problem_user</h3>
+            <div class="cell-meta">/inventory.html · WCAG2.1AA</div>
+          </div>
+          <div class="a11y-score-group">
+            <span class="badge badge-pass">A11y Score: 100/100</span>
+            <span class="badge badge-neutral">0 violation(s)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="sub-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Color Pair</th>
+                <th scope="col">Contrast Ratio</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                  <td><code>Product Title</code></td>
+                  <td>
+                    <span class="swatch-pair">
+                      <span class="swatch" style="background:#18583a" aria-hidden="true"></span>
+                      <code>#18583a</code>
+                      on
+                      <span class="swatch" style="background:#ffffff" aria-hidden="true"></span>
+                      <code>#ffffff</code>
+                    </span>
+                  </td>
+                  <td>8.41:1 (min 4.5:1)</td>
+                  <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hierarchy-block">
+          <h4>Visual Hierarchy &amp; Landmarks</h4>
+          <p class="hierarchy-ok">Heading hierarchy and landmark structure passed all checks.</p>
+        </div>
+      </section>
+<section class="a11y-card" aria-label="Accessibility audit for visual_user">
+        <div class="a11y-card-header">
+          <div>
+            <h3>visual_user</h3>
+            <div class="cell-meta">/inventory.html · WCAG2.1AA</div>
+          </div>
+          <div class="a11y-score-group">
+            <span class="badge badge-fail">A11y Score: 13/100</span>
+            <span class="badge badge-neutral">1 violation(s)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="sub-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Color Pair</th>
+                <th scope="col">Contrast Ratio</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                  <td><code>Backpack price tag</code></td>
+                  <td>
+                    <span class="swatch-pair">
+                      <span class="swatch" style="background:#9aa3ab" aria-hidden="true"></span>
+                      <code>#9aa3ab</code>
+                      on
+                      <span class="swatch" style="background:#ffffff" aria-hidden="true"></span>
+                      <code>#ffffff</code>
+                    </span>
+                  </td>
+                  <td>2.56:1 (min 4.5:1)</td>
+                  <td><span class="badge badge-fail">FAIL</span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hierarchy-block">
+          <h4>Visual Hierarchy &amp; Landmarks</h4>
+          <ul class="hierarchy-list"><li>Page is missing a semantic &lt;main&gt; landmark region for primary content.</li><li>Heading hierarchy skips level(s) from &lt;h1&gt; to &lt;h3&gt;.</li><li>Primary heading size (14px) does not exceed body text (14px), flattening visual hierarchy.</li><li>Primary CTA text (12px) is smaller than body copy (14px).</li></ul>
+        </div>
+      </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    const state = {
+      persona: 'all',
+      severity: 'all',
+      category: 'all',
+      search: '',
+    };
+
+    const cards = Array.from(document.querySelectorAll('.finding-card'));
+    const countEl = document.getElementById('findings-count');
+    const emptyEl = document.getElementById('findings-empty-filter');
+    const categorySelect = document.getElementById('category-filter');
+    const searchInput = document.getElementById('findings-search');
+
+    function updateButtons(attr, activeValue) {
+      document.querySelectorAll('[' + attr + ']').forEach((btn) => {
+        const isActive = btn.getAttribute(attr) === activeValue;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    function applyFilters() {
+      let visible = 0;
+      const query = state.search.trim().toLowerCase();
+
+      for (const card of cards) {
+        const personaMatch = state.persona === 'all' || card.dataset.persona === state.persona;
+        const severityMatch = state.severity === 'all' || card.dataset.severity === state.severity;
+        const categoryMatch = state.category === 'all' || card.dataset.category === state.category;
+        const searchMatch = !query || (card.dataset.search || '').includes(query);
+        const show = personaMatch && severityMatch && categoryMatch && searchMatch;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      if (countEl) {
+        countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' findings';
+      }
+      if (emptyEl) {
+        emptyEl.hidden = cards.length === 0 || visible > 0;
+      }
+      updateButtons('data-filter-persona', state.persona);
+      updateButtons('data-filter-severity', state.severity);
+    }
+
+    document.querySelectorAll('[data-filter-persona]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.persona = btn.getAttribute('data-filter-persona') || 'all';
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('[data-filter-severity]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.severity = btn.getAttribute('data-filter-severity') || 'all';
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('[data-select-persona]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.persona = btn.getAttribute('data-select-persona') || 'all';
+        applyFilters();
+        const section = document.getElementById('findings-explorer');
+        if (section && typeof section.scrollIntoView === 'function') {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    if (categorySelect) {
+      categorySelect.addEventListener('change', () => {
+        state.category = categorySelect.value || 'all';
+        applyFilters();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value || '';
+        applyFilters();
+      });
+    }
+
+    applyFilters();
+  })();
+</script>
+</body>
+</html>

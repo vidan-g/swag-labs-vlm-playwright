@@ -8,6 +8,7 @@
     "inspect": "tsx src/cli.ts inspect",
     "a11y": "tsx src/cli.ts a11y",
     "report": "tsx src/cli.ts report",
+    "export-html": "tsx src/cli.ts export-html",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc"
